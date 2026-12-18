@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HUATUO Community on Linux Kernel, Cloud-native and AI Infra Observability.</title>
+    <link>https://huatuo.tech/authors/huatuo-community/</link>
+    <description>Recent content in HUATUO Community on Linux Kernel, Cloud-native and AI Infra Observability.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:10:40 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/authors/huatuo-community/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HUATUO v2.4.0 Release</title>
+      <link>https://huatuo.tech/events/2026-12-18-release-v240/</link>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/events/2026-12-18-release-v240/</guid>
+      <description>New features, bug fixes, architectural refactoring, and engineering improvements in HUATUO v2.4.0.</description>
+    </item>
+  </channel>
+</rss>

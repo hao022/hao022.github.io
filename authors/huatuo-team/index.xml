@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HUATUO Team on Linux Kernel, Cloud-native and AI Infra Observability.</title>
+    <link>https://huatuo.tech/authors/huatuo-team/</link>
+    <description>Recent content in HUATUO Team on Linux Kernel, Cloud-native and AI Infra Observability.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:10:40 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/authors/huatuo-team/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MCP in Practice: Investigating a PostgreSQL CPU Spike</title>
+      <link>https://huatuo.tech/blog/2026-12-17-huatuo-mcp-cpuidle/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/blog/2026-12-17-huatuo-mcp-cpuidle/</guid>
+      <description>Correlate container metrics, automatic tracing, and Grafana flame graphs to investigate a PostgreSQL CPU spike with Huatuo MCP.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Profiling on HUATUO 开源社区</title>
+    <link>https://huatuo.tech/zh/tags/profiling/</link>
+    <description>Recent content in Profiling on HUATUO 开源社区</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:10:40 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/zh/tags/profiling/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MCP 实例：排查 PostgreSQL CPU idle 掉底</title>
+      <link>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</guid>
+      <description>以 PostgreSQL CPU 突增为例，通过 Huatuo MCP 关联容器指标、自动追踪与 Grafana 火焰图。</description>
+    </item>
+    <item>
+      <title>终端火焰图，让性能分析更简单</title>
+      <link>https://huatuo.tech/zh/blog/2026-11-29-huatuo-terminal-flamegraphs/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-11-29-huatuo-terminal-flamegraphs/</guid>
+      <description>在 SSH 终端查看火焰图，按 CPU、进程名或 PID 重组同一份样本，查看函数热点并保存回看。</description>
+    </item>
+    <item>
+      <title>CPU、内存、I/O、IRQ：性能、延迟究竟来自哪行代码？</title>
+      <link>https://huatuo.tech/zh/blog/2026-11-26-huatuo-continuous-profiling/</link>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-11-26-huatuo-continuous-profiling/</guid>
+      <description>通过 CPU、等待时间与内存火焰图，将性能开销关联到调用栈，并结合实际负载继续排查。</description>
+    </item>
+  </channel>
+</rss>

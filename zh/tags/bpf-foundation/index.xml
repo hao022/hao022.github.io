@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BPF Foundation on HUATUO 开源社区</title>
+    <link>https://huatuo.tech/zh/tags/bpf-foundation/</link>
+    <description>Recent content in BPF Foundation on HUATUO 开源社区</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:10:40 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/zh/tags/bpf-foundation/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HUATUO 华佗被 eBPF 基金会列为新兴项目</title>
+      <link>https://huatuo.tech/zh/events/2026-01-22-huatuo-and-ebpf-foundation-work-together/</link>
+      <pubDate>Thu, 22 Jan 2026 05:52:37 -0500</pubDate>
+      <guid>https://huatuo.tech/zh/events/2026-01-22-huatuo-and-ebpf-foundation-work-together/</guid>
+      <description>HUATUO (华佗) 被 eBPF 基金会列为新兴项目，标志着行业对该项目社区实力与生态价值的认可。eBPF 已经被广泛应用于可观测性领域。</description>
+    </item>
+  </channel>
+</rss>
