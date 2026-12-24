@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HUATUO Team on HUATUO 开源社区</title>
+    <link>https://huatuo.tech/zh/authors/huatuo-team/</link>
+    <description>Recent content in HUATUO Team on HUATUO 开源社区</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Thu, 24 Dec 2026 03:36:49 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/zh/authors/huatuo-team/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MCP 实例：排查 PostgreSQL CPU idle 掉底</title>
+      <link>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</guid>
+      <description>以 PostgreSQL CPU 突增为例，通过 Huatuo MCP 关联容器指标、自动追踪与 Grafana 火焰图。</description>
+    </item>
+  </channel>
+</rss>

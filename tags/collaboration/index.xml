@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Collaboration on Linux Kernel, Cloud-native and AI Infra Observability.</title>
+    <link>https://huatuo.tech/tags/collaboration/</link>
+    <description>Recent content in Collaboration on Linux Kernel, Cloud-native and AI Infra Observability.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 24 Dec 2026 03:36:49 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/tags/collaboration/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Global Internet Competition of &#34;Straight to Wuzhen”</title>
+      <link>https://huatuo.tech/events/2026-07-23-wicwuzhen/</link>
+      <pubDate>Tue, 28 Jul 2026 16:54:14 +0800</pubDate>
+      <guid>https://huatuo.tech/events/2026-07-23-wicwuzhen/</guid>
+      <description>&lt;p&gt;Global Internet Competition of &amp;ldquo;Straight to Wuzhen”is one of the important events of the World Internet Conference Wuzhen Summit. By exploring new technologies, new models, and new formats of Internet development, it builds an important platform for Internet project, technology, talent, and capital cooperation. The competition is committed to promoting global internet cooperation and innovation, stimulating the vitality of internet entrepreneurship, gathering young internet talents, and promoting precise matchmaking of the internet industry in a high-quality manner globally, contributing to the vigorous development of the global digital economy.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tencent &#34;Outstanding Contribution Award&#34;</title>
+      <link>https://huatuo.tech/events/2025-12-20-huatuo-and-tencent-outstanding-contribution/</link>
+      <pubDate>Fri, 19 Dec 2025 21:43:17 -0500</pubDate>
+      <guid>https://huatuo.tech/events/2025-12-20-huatuo-and-tencent-outstanding-contribution/</guid>
+      <description>近日，2025 OpenCloudOS 操作系统生态大会在北京成功举办。会上，滴滴出行荣获年度“杰出贡献单位”奖，体现腾讯操作系统社区对滴滴出行所做贡献的高度认可，更彰显了HUATUO（华佗）社区在推动操作系统可观测生态繁荣方面所做的深刻实践</description>
+    </item>
+    <item>
+      <title>2025 OC 操作系统生态大会，解锁 OS&#43; 多元行业落地场景实践方案</title>
+      <link>https://huatuo.tech/blog/2025-11-14-2025-opencloud-submitting/</link>
+      <pubDate>Fri, 14 Nov 2025 06:54:44 -0500</pubDate>
+      <guid>https://huatuo.tech/blog/2025-11-14-2025-opencloud-submitting/</guid>
+      <description>&lt;a href=&#34;https://huatuo.tech/&#34;&gt;HUATUO 开源技术社区&lt;/a&gt; 将与&lt;strong&gt;腾讯、安谋科技、沐曦、绿盟、堡塔、达梦、嘉为&lt;/strong&gt;等伙伴，分享一系列经过大规模实践检验的解决方案。这里有最真实的挑战、最实用的经验&amp;hellip;</description>
+    </item>
+    <item>
+      <title>腾讯操作系统 OC 和 HUATUO (华佗) 深度集成</title>
+      <link>https://huatuo.tech/events/2025-11-11-opencloudos-and-huatuo-together/</link>
+      <pubDate>Mon, 10 Nov 2025 19:12:53 -0500</pubDate>
+      <guid>https://huatuo.tech/events/2025-11-11-opencloudos-and-huatuo-together/</guid>
+      <description>滴滴 &lt;a href=&#34;https://huatuo.tech/&#34;&gt;HUATUO（华佗）&lt;/a&gt; 和腾讯操作系统 OC 深度集成，进一步提升 OC 操作系统在云原生环境下内核级深度观测的能力，为云上用户提升内核问题排查效率，保障业务持续性.</description>
+    </item>
+  </channel>
+</rss>

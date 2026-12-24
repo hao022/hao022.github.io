@@ -1,0 +1,4172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+<meta name="robots" content="all,follow">
+<meta name="googlebot" content="index,follow,snippet,archive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function (root) {
+    var theme
+    try { theme = localStorage.getItem('huatuo-theme') } catch {}
+    if (!['light', 'dark', 'auto'].includes(theme)) theme = 'dark'
+    root.dataset.theme = theme === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : theme
+  }(document.documentElement))
+</script>
+
+<title>HUATUO v2.4.0 Release</title>
+<meta name="author" content="HAO022" />
+
+
+
+
+<meta name="keywords" content="HUATUO, BPF, 可观测性, Linux 内核, 操作系统, 根因定位, 系统故障, News, Release, Open Source">
+
+
+<meta name="description" content="HUATUO（华佗）是由滴滴开源并依托 CCF 孵化的云原生操作系统可观测性项目，专注于为复杂云原生环境提供操作系统内核级深度观测能力。">
+
+<meta name="generator" content="Hugo 0.146.4">
+
+
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="//use.fontawesome.com/releases/v6.7.2/css/all.css">
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+
+
+<link href="/css/animate.css" rel="stylesheet">
+
+
+
+  <link href="/css/style.default.css" rel="stylesheet" id="theme-stylesheet">
+
+
+
+<link href="/css/custom.css?1798083420" rel="stylesheet">
+<link href="/css/theme.css?1798083420" rel="stylesheet">
+<link href="/css/code.css?1798083420" rel="stylesheet">
+
+
+
+
+  <!--[if lt IE 9]>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+
+
+
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+<link rel="android-chrome-icon" href="/img/android-chrome-512x512.png" />
+<link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+
+
+<link href="/css/owl.carousel.css" rel="stylesheet">
+<link href="/css/owl.theme.css" rel="stylesheet">
+
+
+<link rel="alternate" href="https://huatuo.tech/index.xml" type="application/rss+xml" title="Linux Kernel, Cloud-native and AI Infra Observability.">
+
+
+
+
+
+
+
+
+<meta property="og:locale" content="en">
+<meta property="og:site_name" content="Linux Kernel, Cloud-native and AI Infra Observability.">
+<meta property="og:title" content="HUATUO v2.4.0 Release">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huatuo.tech/events/2026-12-24-release-v240/" />
+<meta property="og:description" content="HUATUO（华佗）是由滴滴开源并依托 CCF 孵化的云原生操作系统可观测性项目，专注于为复杂云原生环境提供操作系统内核级深度观测能力。">
+<meta property="og:image" content="https://huatuo.tech/img/events/2026-12-18-release-v240-cover.jpg">
+<meta property="og:image:type" content="image/jpg">
+
+
+
+  <meta property="og:image:width" content="797">
+  <meta property="og:image:height" content="531">
+
+
+<meta property="og:updated_time" content="2026-12-24T03:36:49Z">
+
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@GoHugoIO">
+<meta name="twitter:title" content="HUATUO v2.4.0 Release">
+
+<meta name="twitter:image" content="https://huatuo.tech/img/events/2026-12-18-release-v240-cover.jpg">
+
+<meta name="twitter:description" content="HUATUO（华佗）是由滴滴开源并依托 CCF 孵化的云原生操作系统可观测性项目，专注于为复杂云原生环境提供操作系统内核级深度观测能力。">
+
+
+  </head>
+
+  <body><div id="all" class="has-page-hero">
+
+        
+<header>
+  <div id="top">
+    <div class="container">
+      <div class="row">
+        <div class="text-center">
+          <p style="text-align: center; font-style: italic; font-size: clamp(12px, 1vw, 14px);">
+              🚀  Listed in the CNCF Landscape and eBPF Foundation Emerging Project. If you like this project, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/ccfos/huatuo">GitHub</a>!  ❤️
+          </p>
+        
+        </div>
+
+        
+
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+        <header class="navbar-affixed-top" data-spy="affix" data-offset-top="62">
+    <div class="navbar navbar-default yamm" role="navigation" id="navbar">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand home" href="/">
+                    
+                      <img src="/img/huatuo-logo-v4.png" alt="HUATUO v2.4.0 Release logo" class="hidden-xs hidden-sm" />
+                      <img src="/img/huatuo-logo-v4.png" alt="HUATUO v2.4.0 Release logo" class="visible-xs visible-sm" />
+                    
+                    <span class="sr-only">HUATUO v2.4.0 Release - go to homepage</span>
+                </a>
+                <div class="navbar-buttons">
+                    <button type="button" class="navbar-toggle btn-template-main" data-toggle="collapse" data-target="#navigation">
+                      <span class="sr-only">Toggle Navigation</span>
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                </div>
+            </div>
+            
+
+            <div class="navbar-collapse collapse" id="navigation">
+                <ul class="nav navbar-nav navbar-right">
+                  
+
+                  
+                  
+                  
+
+                  
+
+                  
+
+                  
+
+                  
+                    
+                    
+                    <li class="dropdown ">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class='fas fa-cubes theme-icon nav-icon nav-menu-icon'></i>Projects <span class="caret"></span></a>
+                        
+                        <ul class="dropdown-menu">
+                            
+                            
+                            
+                            <li><a href="/projects/huatuo/">HUATUO（华佗）</a></li>
+                            
+                            
+                            
+                            <li><a href="/projects/go-pcap/">Go-pcap</a></li>
+                            
+                        </ul>
+                        
+                    </li>
+                  
+                  
+                  
+                  
+
+                  
+
+                  
+
+                  
+
+                  
+                    
+                    
+                    <li class="dropdown ">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class='fas fa-book theme-icon nav-icon nav-menu-icon'></i>Docs <span class="caret"></span></a>
+                        
+                        <ul class="dropdown-menu">
+                            
+                            
+                            
+                              
+                            
+                            <li><a href="https://docs.huatuo.tech/en/latest/" data-theme-link>Latest</a></li>
+                            
+                            
+                            
+                              
+                            
+                            <li><a href="https://docs.huatuo.tech/en/v2.4.0/" data-theme-link>V2.4.0</a></li>
+                            
+                            
+                            
+                              
+                            
+                            <li><a href="https://docs.huatuo.tech/en/v2.3.0/" data-theme-link>V2.3.0</a></li>
+                            
+                            
+                            
+                              
+                            
+                            <li><a href="https://docs.huatuo.tech/en/v2.2.0/" data-theme-link>V2.2.0</a></li>
+                            
+                        </ul>
+                        
+                    </li>
+                  
+                  
+                  
+                  
+
+                  
+
+                  
+
+                  
+
+                  
+                  <li class="dropdown ">
+                    <a href="/blog/"><i class='fas fa-pen-nib theme-icon nav-icon nav-menu-icon'></i>Blog</a>
+                  </li>
+                  
+                  
+                  
+                  
+
+                  
+
+                  
+
+                  
+
+                  
+                  <li class="dropdown ">
+                    <a href="/milestone/"><i class='fas fa-rss theme-icon nav-icon nav-menu-icon'></i>News</a>
+                  </li>
+                  
+                  
+                  
+                  
+
+                  
+
+                  
+
+                  
+
+                  
+                  <li class="dropdown ">
+                    <a href="/about/"><i class='fas fa-info-circle theme-icon nav-icon nav-menu-icon'></i>About</a>
+                  </li>
+                  
+                  
+
+
+                  
+                  <li class="divider-vertical"></li>
+
+                  
+                  
+                  <li class="dropdown">
+                    <button type="button"
+                            class="dropdown-toggle nav-control"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false">
+                      <i class="fas fa-globe theme-icon nav-icon"></i>
+                      English
+                      <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                      
+                      
+                      
+                        
+                        
+                        
+                          
+                            
+                          
+                        
+                          
+                        
+                        
+                        
+                        <li class="active">
+                          <a href="/events/2026-12-24-release-v240/" class="language-option" aria-current="page">
+                            <i class="language-check fas fa-check" aria-hidden="true"></i>
+                            English
+                          </a>
+                        </li>
+                      
+                        
+                        
+                        
+                          
+                        
+                          
+                            
+                          
+                        
+                        
+                        
+                        <li>
+                          <a href="/zh/events/2026-12-24-release-v240/" class="language-option">
+                            <i class="language-check" aria-hidden="true"></i>
+                            中文
+                          </a>
+                        </li>
+                      
+                    </ul>
+                  </li>
+                  
+                  
+
+                  
+                  <li class="dropdown theme-toggle-item">
+                    
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true" focusable="false">
+  <symbol id="main-theme-check2" viewBox="0 0 16 16">
+    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+  </symbol>
+  <symbol id="main-theme-circle-half" viewBox="0 0 16 16">
+    <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+  </symbol>
+  <symbol id="main-theme-moon-stars-fill" viewBox="0 0 16 16">
+    <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+  </symbol>
+  <symbol id="main-theme-sun-fill" viewBox="0 0 16 16">
+    <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+  </symbol>
+</svg>
+
+                    <button type="button"
+                            id="main-theme-toggle"
+                            class="dropdown-toggle nav-control theme-toggle"
+                            data-theme-toggle
+                            data-toggle="dropdown"
+                            data-label="Choose theme"
+                            aria-label="Choose theme"
+                            aria-haspopup="true"
+                            aria-expanded="false">
+                      <svg class="theme-toggle-icon" aria-hidden="true" focusable="false"><use href="#main-theme-circle-half"></use></svg>
+                      <span class="caret" aria-hidden="true"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right theme-menu" aria-labelledby="main-theme-toggle">
+                      
+                      <li>
+                        <button type="button" class="theme-option" data-theme-value="light" aria-pressed="false">
+                          <svg class="theme-option-icon" aria-hidden="true" focusable="false"><use href="#main-theme-sun-fill"></use></svg>
+                          <span class="theme-option-label">Light</span>
+                          <svg class="theme-option-check" aria-hidden="true" focusable="false"><use href="#main-theme-check2"></use></svg>
+                        </button>
+                      </li>
+                      
+                      <li>
+                        <button type="button" class="theme-option" data-theme-value="dark" aria-pressed="false">
+                          <svg class="theme-option-icon" aria-hidden="true" focusable="false"><use href="#main-theme-moon-stars-fill"></use></svg>
+                          <span class="theme-option-label">Dark</span>
+                          <svg class="theme-option-check" aria-hidden="true" focusable="false"><use href="#main-theme-check2"></use></svg>
+                        </button>
+                      </li>
+                      
+                      <li>
+                        <button type="button" class="theme-option" data-theme-value="auto" aria-pressed="false">
+                          <svg class="theme-option-icon" aria-hidden="true" focusable="false"><use href="#main-theme-circle-half"></use></svg>
+                          <span class="theme-option-label">Auto</span>
+                          <svg class="theme-option-check" aria-hidden="true" focusable="false"><use href="#main-theme-check2"></use></svg>
+                        </button>
+                      </li>
+                      
+                    </ul>
+                  </li>
+                  
+
+                
+                <li>
+                  <a href="https://github.com/ccfos/huatuo" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/github/stars/ccfos/huatuo"
+                         height="100%"
+                         style="vertical-align: middle;"
+                         alt="GitHub stars"
+                         onerror="this.style.display='none'">
+                  </a>
+                </li>
+                
+                </ul>
+            </div>
+            
+
+            <div class="collapse clearfix" id="search">
+                <form class="navbar-form" role="search">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search">
+                        <span class="input-group-btn">
+                    <button type="submit" class="btn btn-template-main"><i class="fas fa-search"></i></button>
+                </span>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</header>
+
+
+
+
+        
+        
+        
+          
+        
+        <div class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-inner">
+        <div class="page-hero-title-row">
+            <div class="page-hero-icon"><i class="fas fa-history theme-icon"></i></div>
+            <h1 class="page-hero-title">News and Milestone</h1>
+        </div>
+    </div>
+</div>
+
+        
+
+        <div id="content">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-md-9" id="blog-post">
+
+                        
+                        <h1 class="post-title">HUATUO v2.4.0 Release</h1>
+                        <div class="post-meta">
+                            <span class="post-meta-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                2026-12-18
+                            </span>
+                            
+                            <span class="post-meta-authors">
+                                <i class="fas fa-user"></i>
+                                <a href="/authors/huatuo-community">HUATUO Community</a>
+                            </span>
+                            
+                            
+                            <span class="post-meta-tags">
+                                <a href="/tags/news" class="post-meta-tag">News</a><a href="/tags/release" class="post-meta-tag">Release</a><a href="/tags/open-source" class="post-meta-tag">Open Source</a>
+                            </span>
+                            
+                        </div>
+                        
+
+                        <div id="post-content">
+                          <h3 id="release-highlights">Release Highlights</h3>
+<p>HUATUO v2.4.0 strengthens profiling and flame graph analysis for investigating CPU contention, memory growth, I/O latency, and network retransmissions. A new MCP interface lets AI assistants query existing observation data. Six key features lead this release:</p>
+<ul>
+<li><strong>Query and compare observation data through MCP</strong>: Query metrics, events, automatic traces, and profiles through one interface, compare metrics against baselines, analyze call stack differences, and follow Grafana links to inspect the evidence behind an analysis.</li>
+<li><strong>Profiling across resource types with interactive flame graphs</strong>: Analyze CPU hotspots, memory allocation and usage, Off-CPU waits, and softirq overhead, with new irqtracing softirq collection and Dload flame graphs for blocked task stacks. profiler, irqtracing, and perf share interactive terminal viewing and saved report replay. Flame graphs support label filtering, results support multiple export formats, and CPU, IRQ, and Dload anomaly events link to published results.</li>
+<li><strong>Trace CPU contention sources with SchedBlame</strong>: Record which competitors run while a target container waits for CPU, distinguishing internal contention, external contention, and quota throttling to help explain scheduling delays.</li>
+<li><strong>Automatically capture runtime snapshots during memory anomalies</strong>: When container memory reaches a threshold or host memory spikes, capture Go heap allocation stacks and Python object type distributions externally, alongside experimental estimates of Java HotSpot G1 heap type distributions, to help investigate memory usage.</li>
+<li><strong>Break down block I/O latency and throttling waits</strong>: Add latency phase and request size distributions, observe blk-throttle and IOCOST waits, and automatically collect read-only diagnostic evidence during device health anomalies to help distinguish queuing, throttling, and device-side issues.</li>
+<li><strong>Correlate TCP retransmissions with local packet drops</strong>: Use packet identity, timing, and network namespaces to provide correlation clues, with software drop reasons, hardware devlink traps, and sample loss status to help assess the available evidence.</li>
+</ul>
+<h3 id="1-development-statistics">1. Development Statistics</h3>
+<p>Statistics cover <code>v2.3.0..ca09e19</code>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Metric</th>
+          <th style="text-align: right">Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Reporting period</td>
+          <td style="text-align: right">2026-08-13 to 2026-12-23 (132 days)</td>
+      </tr>
+      <tr>
+          <td>Contributors</td>
+          <td style="text-align: right">Approximately 46</td>
+      </tr>
+      <tr>
+          <td>Commits</td>
+          <td style="text-align: right">906</td>
+      </tr>
+      <tr>
+          <td>Days with commits</td>
+          <td style="text-align: right">77 days</td>
+      </tr>
+      <tr>
+          <td>Feature commits (<code>feat</code>)</td>
+          <td style="text-align: right">181</td>
+      </tr>
+      <tr>
+          <td>Bug fix commits (<code>fix</code>)</td>
+          <td style="text-align: right">427</td>
+      </tr>
+      <tr>
+          <td>Refactoring commits (<code>refactor</code>)</td>
+          <td style="text-align: right">286</td>
+      </tr>
+      <tr>
+          <td>Files changed</td>
+          <td style="text-align: right">1,557</td>
+      </tr>
+      <tr>
+          <td>Files added</td>
+          <td style="text-align: right">899</td>
+      </tr>
+      <tr>
+          <td>Files modified</td>
+          <td style="text-align: right">468</td>
+      </tr>
+      <tr>
+          <td>Files deleted</td>
+          <td style="text-align: right">127</td>
+      </tr>
+      <tr>
+          <td>Lines added</td>
+          <td style="text-align: right">238,151</td>
+      </tr>
+      <tr>
+          <td>Lines deleted</td>
+          <td style="text-align: right">49,306</td>
+      </tr>
+      <tr>
+          <td>Go unit test files</td>
+          <td style="text-align: right">387 changed, including 239 added</td>
+      </tr>
+      <tr>
+          <td>Files in integration and end-to-end test directories</td>
+          <td style="text-align: right">282 changed, including 217 added</td>
+      </tr>
+      <tr>
+          <td>Documentation and supporting asset files</td>
+          <td style="text-align: right">106 changed, including 35 added</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="2-new-features-and-expanded-capabilities">2. New Features and Expanded Capabilities</h3>
+<h4 id="mcp-queries-and-dashboards">MCP queries and dashboards</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>MCP integration</td>
+          <td>Provide read-only observation queries at <code>/v1/mcp</code> over Streamable HTTP, reuse Bearer Token authentication, and expose tools according to configured data sources.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP node discovery</td>
+          <td>Add <code>search_objects</code> to discover nodes with existing data by region, hostname, and observation window.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP observation catalog</td>
+          <td>Add <code>search_observations</code> to discover metric, event, automatic tracing, and Profile types and their fixed query labels.</td>
+          <td><code>349e6852</code>, <code>6b5d14a4</code></td>
+      </tr>
+      <tr>
+          <td>MCP filter contract</td>
+          <td>Allow only exact equality against a single string value for user labels; combine conditions with AND and reject other operators, multiple values, and non-string operands.</td>
+          <td><code>2111f784</code></td>
+      </tr>
+      <tr>
+          <td>MCP metric queries</td>
+          <td>Add <code>query_metrics</code> with four modes: time series, window statistics, change detection, and baseline comparison.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP event queries</td>
+          <td>Add <code>query_events</code> to read stored events by object, window, and tracer name.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP automatic tracing queries</td>
+          <td>Add <code>query_traces</code> to read existing AutoTracing records while retaining trigger metrics, timestamps, and container metadata.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP Profile queries</td>
+          <td>Add <code>query_profiles</code> to return sample types, units, counts, total weights, and function hotspots, with sorting by self or total weight.</td>
+          <td><code>349e6852</code>, <code>104ddf11</code>, <code>cb69ef17</code></td>
+      </tr>
+      <tr>
+          <td>MCP Profile comparisons</td>
+          <td>Add <code>compare_profiles</code> to compare complete call stacks across two explicit ranges, with total-weight normalization and absolute and relative differences.</td>
+          <td><code>349e6852</code></td>
+      </tr>
+      <tr>
+          <td>MCP generic payloads</td>
+          <td>Read all stored non-null JSON event and automatic tracing payloads, preserving extension fields and large-integer precision and supporting historical tracer names.</td>
+          <td><code>6b5d14a4</code></td>
+      </tr>
+      <tr>
+          <td>MCP multi-window comparisons</td>
+          <td>Organize comparisons by series and return primary and baseline windows, both values, differences, change ratios, and reasons for unavailable calculations.</td>
+          <td><code>0c731100</code></td>
+      </tr>
+      <tr>
+          <td>MCP comparison data export</td>
+          <td>Save primary and baseline time-series requests and responses in development examples so users can inspect the data points behind comparisons.</td>
+          <td><code>e2b5ac6b</code></td>
+      </tr>
+      <tr>
+          <td>MCP query completeness</td>
+          <td>Report partial failures, exhausted budgets, insufficient samples, sample loss, and missing metadata through structured query status while retaining retrieved results.</td>
+          <td><code>349e6852</code>, <code>d6dbac2d</code></td>
+      </tr>
+      <tr>
+          <td>MCP Grafana links</td>
+          <td>Return metric dashboard links that replay the original query and allow changes to windows, steps, and comparison conditions.</td>
+          <td><code>0007d08e</code></td>
+      </tr>
+      <tr>
+          <td>Unified MCP dashboard</td>
+          <td>Combine all four metric query modes in one Grafana dashboard, with node, host/container scope, and container hostname filters and Counter rate views.</td>
+          <td><code>db67f420</code></td>
+      </tr>
+      <tr>
+          <td>MCP automatic tracing links</td>
+          <td>Link CPU automatic tracing records to the appropriate flame graph for <code>perf</code> or <code>profiler</code>, and link published Dload snapshots.</td>
+          <td><code>35157bff</code>, <code>a9576288</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="collection-apis-and-task-management">Collection APIs and task management</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>OpenAPI contracts</td>
+          <td>Add separate Server and Node OpenAPI definitions and shared components; generate types, clients, Gin strict servers, error codes, and bundled specifications.</td>
+          <td><code>4b94e347</code></td>
+      </tr>
+      <tr>
+          <td>HTTP request validation</td>
+          <td>Apply an OpenAPI request boundary to generated routes and unify JSON errors for validation, unmatched routes, unsupported methods, and panics.</td>
+          <td><code>063f7293</code>, <code>0dc1ac4a</code></td>
+      </tr>
+      <tr>
+          <td>Observation scope model</td>
+          <td>Add shared host and container scope types and validation for consistent profiling and tracing constraints.</td>
+          <td><code>2d7fda98</code></td>
+      </tr>
+      <tr>
+          <td>Profiling capability model</td>
+          <td>Centralize collection type, language, mode, scope, and binary matching definitions and validation for Server and Node.</td>
+          <td><code>047fcbf6</code>, <code>7eeb19c6</code>, <code>b1892b9d</code></td>
+      </tr>
+      <tr>
+          <td>Tracing capability model</td>
+          <td>Add typed on-demand tracing capability definitions; builds without executors do not advertise executable capabilities.</td>
+          <td><code>3b74c30a</code></td>
+      </tr>
+      <tr>
+          <td>Unified Node Operations</td>
+          <td>Manage collection admission, process execution, queries, and stopping through asynchronous Operations with a shared profiling and tracing lifecycle.</td>
+          <td><code>58c2c018</code>, <code>e0cb7d9d</code>, <code>f7ebfc8e</code></td>
+      </tr>
+      <tr>
+          <td>Durable Job management</td>
+          <td>Let Apiserver persist user tasks and Node execute them, with recovery, publication barriers, and explicit terminal outcomes.</td>
+          <td><code>ccec9dda</code>, <code>a0cfd270</code>, <code>67947016</code>, <code>e93f52fd</code>, <code>73e4d8e6</code></td>
+      </tr>
+      <tr>
+          <td>Staged result publication</td>
+          <td>Hide unfinished results behind durable staging markers, clean partial artifacts on failure, and recover leftovers before serving requests.</td>
+          <td><code>32265c0f</code></td>
+      </tr>
+      <tr>
+          <td>Container metadata API</td>
+          <td>Add a typed Node container query API to replace the legacy container listing endpoint and serve local profiler consumers.</td>
+          <td><code>cf405d64</code></td>
+      </tr>
+      <tr>
+          <td>CloudEvents API</td>
+          <td>Move SSE kernel event subscriptions into the generated Node API, unifying authentication, QoS filtering, request validation, and streaming response contracts.</td>
+          <td><code>10b2a1ff</code>, <code>3b096bf8</code></td>
+      </tr>
+      <tr>
+          <td>Configuration update API</td>
+          <td>Add typed <code>PUT /v1/config</code> with consistent authentication, validation, atomic persistence, and runtime configuration snapshot publication.</td>
+          <td><code>90596d91</code></td>
+      </tr>
+      <tr>
+          <td>Node clients</td>
+          <td>Provide a generated Operation client, a public Node API client, and configuration update methods, with shared address parsing and error classification.</td>
+          <td><code>98699dbb</code>, <code>f871202e</code>, <code>f7054371</code></td>
+      </tr>
+      <tr>
+          <td>Node address type</td>
+          <td>Centralize scheme and host:port validation, default to HTTP, and allow explicit HTTPS.</td>
+          <td><code>9a747bff</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="schedblame-scheduling-attribution">SchedBlame scheduling attribution</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>SchedBlame scheduling attribution</td>
+          <td>Trace cgroup CPU contention and record the competitors running while targets wait, correlating switches, wakeups, migrations, and CFS throttling.</td>
+          <td><code>93a5591b</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame contention ratios</td>
+          <td>Calculate external contention as <code>E / (R + E)</code> and internal contention as <code>I / R</code>, accounting for quota throttling separately from CPU competition.</td>
+          <td><code>17a9ae68</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame anomaly events</td>
+          <td>Evaluate external contention against historical P99 and report competitor attribution, internal contention, and transport pressure.</td>
+          <td><code>93a5591b</code></td>
+      </tr>
+      <tr>
+          <td>Standalone SchedBlame collection</td>
+          <td>Add a standalone tracing command that records contention ratios and attribution data for offline analysis.</td>
+          <td><code>6cf654bb</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame analysis tools</td>
+          <td>Add CSV analysis and interactive HTML charts for inspecting contention ratios over time.</td>
+          <td><code>91f0b87f</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame metrics</td>
+          <td>Export per-container internal and external contention percentage Gauges; treat empty snapshots as no data and keep scrapes from touching tracer state.</td>
+          <td><code>1b6e852f</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="runtime-memory-snapshots-and-memory-metrics">Runtime memory snapshots and memory metrics</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Runtime memory snapshot framework</td>
+          <td>Add process identity checks, runtime detection, provider interfaces, shared budgets, timeouts, panic recovery, and bounded output.</td>
+          <td><code>750bfe89</code>, <code>c656aa4e</code>, <code>ed11370a</code>, <code>e8666301</code>, <code>74eac270</code></td>
+      </tr>
+      <tr>
+          <td>Memory threshold snapshots</td>
+          <td>Trigger snapshots through cgroup v1 memory threshold notifications and cgroup v2 memory pressure files, handling container changes, limit updates, cooldowns, and target revalidation.</td>
+          <td><code>e716eb9c</code></td>
+      </tr>
+      <tr>
+          <td>Go heap snapshots</td>
+          <td>Read Go heap sampling buckets and allocation stacks externally, estimate in-use memory using MemProfileRate, and select Top-K after aggregation.</td>
+          <td><code>b2fb575c</code></td>
+      </tr>
+      <tr>
+          <td>Go snapshot source locations</td>
+          <td>Include source files and line numbers in heap snapshot stacks, retaining raw PCs when symbolization is unavailable.</td>
+          <td><code>f0bb1653</code></td>
+      </tr>
+      <tr>
+          <td>Java heap snapshots</td>
+          <td>Experimentally read HotSpot G1 metadata and heap regions, count humongous objects, sample ordinary objects, and estimate type distributions.</td>
+          <td><code>f1015ab8</code></td>
+      </tr>
+      <tr>
+          <td>Python object snapshots</td>
+          <td>Traverse CPython GC object chains externally, aggregate object counts and estimated bytes by type, and report traversal completeness separately from output truncation.</td>
+          <td><code>f4425699</code></td>
+      </tr>
+      <tr>
+          <td>Extended runtime detection</td>
+          <td>Identify languages using loaded Python and Node libraries and main-executable C++ dependencies or ABI symbols, with bounded Rust/C++ symbol scans.</td>
+          <td><code>2f53de89</code></td>
+      </tr>
+      <tr>
+          <td>Host memory spike snapshots</td>
+          <td>Attach runtime snapshots to the highest-RSS processes, capture at most the top three with a two-second budget each, and retain base events and partial results.</td>
+          <td><code>2e8cee81</code></td>
+      </tr>
+      <tr>
+          <td>Memory stall metrics</td>
+          <td>Add container reclaim and compaction stall durations and a host-wide memcg reclaim count.</td>
+          <td><code>942e50c7</code>, <code>35459e71</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="irq-collection-and-automatic-tracing">IRQ collection and automatic tracing</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>irqtracing tool</td>
+          <td>Capture softirq call stacks, associate source tasks with preempted tasks, and support standalone collection and Toolstream publication.</td>
+          <td><code>5fe0b96c</code>, <code>b4094c1a</code>, <code>33c55c27</code></td>
+      </tr>
+      <tr>
+          <td>IRQ automatic tracing</td>
+          <td>Detect interrupt utilization spikes and sustained high utilization, persisting trigger events, collection identities, and Profile publication status.</td>
+          <td><code>5fe0b96c</code>, <code>714fa50d</code></td>
+      </tr>
+      <tr>
+          <td>IRQ collection API</td>
+          <td>Collect host softirq profiles manually through the existing profiling lifecycle, reusing publication, storage, queries, and loss accounting.</td>
+          <td><code>850f9596</code></td>
+      </tr>
+      <tr>
+          <td>IRQ sample labels</td>
+          <td>Unify softirq types, task names, and source and victim identities, sharing definitions with Grafana filters and grouping.</td>
+          <td><code>90882f03</code>, <code>cd752673</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="dload-snapshots-and-task-attribution">Dload snapshots and task attribution</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Dload flame graphs</td>
+          <td>Save blocked task stacks for the host and target container as Profiles, retaining existing text output and snapshot status.</td>
+          <td><code>a6f8ee80</code>, <code>586454d6</code></td>
+      </tr>
+      <tr>
+          <td>Dload process filters</td>
+          <td>Record kernel thread names and host TGIDs for process label discovery, filtering, and grouping, while supporting historical snapshots without these labels.</td>
+          <td><code>c52f57aa</code></td>
+      </tr>
+      <tr>
+          <td>Dload debugging on cgroup v2</td>
+          <td>Capture host and container task stacks on the unified hierarchy without relying on legacy container load counters.</td>
+          <td><code>b11f66a4</code></td>
+      </tr>
+      <tr>
+          <td>Dload event dashboard</td>
+          <td>Show snapshot identity and status in event details, with published flame graph links in the first column.</td>
+          <td><code>2964ca3a</code>, <code>619441e3</code>, <code>963283bb</code></td>
+      </tr>
+      <tr>
+          <td>HungTask container attribution</td>
+          <td>Include container identities in blocked-task events and counters; retain reclaim events without resolved containers in the host event stream.</td>
+          <td><code>4c102919</code>, <code>3d23ec6a</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="cpu-automatic-tracing-and-flame-graph-links">CPU automatic tracing and flame graph links</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CPU automatic tracing tool selection</td>
+          <td>Let CPUIdle and CPUSys independently select <code>perf</code> or <code>profiler</code>, associating trigger events and samples through the same tracer ID.</td>
+          <td><code>c88e4bb8</code>, <code>914d3413</code></td>
+      </tr>
+      <tr>
+          <td>Additional host CPU triggers</td>
+          <td>Add automatic tracing conditions for spikes in user CPU utilization and total executing CPU utilization.</td>
+          <td><code>92598073</code></td>
+      </tr>
+      <tr>
+          <td>Automatic tracing flame graph links</td>
+          <td>Use a shared event query and link construction workflow for CPU, IRQ, and Dload, generating view links from published results.</td>
+          <td><code>a9576288</code></td>
+      </tr>
+      <tr>
+          <td>Consistent navigation windows</td>
+          <td>Derive identical Grafana and MCP flame graph windows from event <code>started_timestamp</code> and <code>uploaded_timestamp</code> fields.</td>
+          <td><code>f0450082</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="block-io-and-file-systems">Block I/O and file systems</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Block I/O latency phases</td>
+          <td>Add Q2G, Q2D, and D2C interval distributions for SCSI, NVMe, and virtio, with disk, host, and container attribution.</td>
+          <td><code>2774496c</code></td>
+      </tr>
+      <tr>
+          <td>Disk name labels</td>
+          <td>Use the <code>disk</code> label consistently for disk names in cumulative metrics, updating dashboards and metric assertions.</td>
+          <td><code>2d8c79ee</code></td>
+      </tr>
+      <tr>
+          <td>Block I/O request sizes</td>
+          <td>Add queued and issued size distributions covering bio remaps, directly dispatched clones, and partial completions.</td>
+          <td><code>2774496c</code></td>
+      </tr>
+      <tr>
+          <td>blk-throttle waits</td>
+          <td>Capture complete throttling waits from enqueue to return, aggregating counts and average duration for the host, other sources, and containers.</td>
+          <td><code>a165a091</code></td>
+      </tr>
+      <tr>
+          <td>IOCOST budget waits</td>
+          <td>Capture complete budget wait queue intervals, retain CSS generation identities and weighted average durations, and check kernel capabilities.</td>
+          <td><code>53f39923</code></td>
+      </tr>
+      <tr>
+          <td>Block device health events</td>
+          <td>Add block I/O errors, SCSI timeouts, NVMe anomalies, MD state changes, and queue freeze counts.</td>
+          <td><code>17a40b68</code></td>
+      </tr>
+      <tr>
+          <td>Automatic block device evidence</td>
+          <td>Run read-only evidence commands against unambiguous device identities with bounded queues and output, retaining raw events when evidence is suppressed or unavailable.</td>
+          <td><code>17a40b68</code></td>
+      </tr>
+      <tr>
+          <td>Actual I/O observation windows</td>
+          <td>Calculate diagnostic throughput, IOPS, await, utilization, and queue length from actual elapsed time, separating diagnostic windows from metric scrapes.</td>
+          <td><code>f980deff</code></td>
+      </tr>
+      <tr>
+          <td>Partial I/O results</td>
+          <td>Retain completed process and file observations when later reads fail, with explicit failed windows and recovery baselines.</td>
+          <td><code>f980deff</code></td>
+      </tr>
+      <tr>
+          <td>I/O Grafana views</td>
+          <td>Add host and container interval overviews, latency and size histogram details, device health events, and evidence views.</td>
+          <td><code>22dedeb3</code></td>
+      </tr>
+      <tr>
+          <td>XFS device metrics</td>
+          <td>Add a log free-space Gauge and seven cumulative statistics covering block allocation, inode caching, log progress, and buffer lock waits.</td>
+          <td><code>9014da6d</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="network-events-and-metrics">Network events and metrics</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>TCP retransmission and drop correlation</td>
+          <td>Consume retransmission and local drop streams in one tcpshark process and provide correlation clues from packet identity, timing, and namespaces.</td>
+          <td><code>2ffaacc7</code>, <code>5ddb0f2a</code>, <code>87de2a7a</code></td>
+      </tr>
+      <tr>
+          <td>Software and hardware drop metadata</td>
+          <td>Share software drop reasons, BTF reason names, devlink traps, and device filters between standalone Dropwatch and correlated events.</td>
+          <td><code>7a11d5d9</code></td>
+      </tr>
+      <tr>
+          <td>Sample loss status</td>
+          <td>Distinguish perf output failures, PERF_RECORD_LOST samples, and rate-limited events, including availability and loss information in correlation results.</td>
+          <td><code>33166d82</code></td>
+      </tr>
+      <tr>
+          <td>Distinct event timestamps</td>
+          <td>Expose kernel occurrence and user-space observation times, propagating optional UTC kernel timestamps to storage, CloudEvents, and the Node API.</td>
+          <td><code>806545d9</code>, <code>c1c5d08d</code></td>
+      </tr>
+      <tr>
+          <td>ICMPv6 packet fields</td>
+          <td>Parse and output Echo identifiers and sequence numbers.</td>
+          <td><code>ba0cee7f</code></td>
+      </tr>
+      <tr>
+          <td>Network event dashboards</td>
+          <td>Show Dropwatch packet headers and TCP retransmission events in Grafana for analysis alongside network fields.</td>
+          <td><code>8c369d5f</code></td>
+      </tr>
+      <tr>
+          <td>Conntrack metrics</td>
+          <td>Add a host connection tracking metric collector.</td>
+          <td><code>0f007184</code>, <code>83947832</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="gpu-metrics-and-events">GPU metrics and events</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Moore Threads GPU metrics</td>
+          <td>Use MTML to collect device information, temperature, power, voltage, utilization, clocks, fans, VPU, PCIe, and MtLink status.</td>
+          <td><code>15098519</code>, <code>ed08e15b</code>, <code>6b8b5bfc</code></td>
+      </tr>
+      <tr>
+          <td>Moore Threads XID events</td>
+          <td>Poll GPU event records, filter and deduplicate by notify, warning, or fatal severity, and keep the tracer disabled by default.</td>
+          <td><code>fcc67928</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="profiling-and-tool-output">Profiling and tool output</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Managed command execution</td>
+          <td>Add a shared framework for process groups, timeouts, cancellation, graceful stopping, forced termination, output resources, and bounded diagnostics.</td>
+          <td><code>36d4090c</code>, <code>332d9167</code>, <code>f4dcd0b3</code></td>
+      </tr>
+      <tr>
+          <td>Configurable stop signals</td>
+          <td>Allow managed commands to use SIGINT for finalization, retain SIGTERM as the default, and preserve forced-stop and cancellation semantics.</td>
+          <td><code>2d9fac7f</code></td>
+      </tr>
+      <tr>
+          <td>Host CPU selection</td>
+          <td>Carry <code>host_cpu_list</code> and <code>--cpu-list</code> through APIs, Jobs, Node requests, and the CLI, validating online CPUs on the target node.</td>
+          <td><code>b51746c8</code></td>
+      </tr>
+      <tr>
+          <td>Sample label filtering</td>
+          <td>Filter flame graphs by sample labels while retaining label discovery, grouping, and window queries.</td>
+          <td><code>0a155ed2</code></td>
+      </tr>
+      <tr>
+          <td>Multiple output formats</td>
+          <td>Unify <code>--output-path</code> and <code>--output-format</code>; support local files, stdout, JSON, and remote-store, and expose speedscope, chrometrace, and dump formats.</td>
+          <td><code>f5f1cf27</code>, <code>f85cc33d</code></td>
+      </tr>
+      <tr>
+          <td>Terminal flame graphs</td>
+          <td>Add interactive viewing, grouping, hotspot navigation, and saved report replay to profiler and irqtracing, with perf sharing the viewer.</td>
+          <td><code>9b25bb0e</code>, <code>d528c61e</code>, <code>6acbe127</code>, <code>bdcee2d1</code></td>
+      </tr>
+      <tr>
+          <td>Standalone tool self-profiling</td>
+          <td>Optionally expose Go runtime pprof data from Dropwatch, iotracing, irqtracing, and tcpshark.</td>
+          <td><code>fd12548b</code></td>
+      </tr>
+      <tr>
+          <td>Result publication timing</td>
+          <td>Log profiling result preparation and publication durations to diagnose delays after collection ends.</td>
+          <td><code>50a4ecce</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="runtime-information-and-deployment-configuration">Runtime information and deployment configuration</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Build information metrics</td>
+          <td>Expose application version, Git identity, and build information through Prometheus with a shared registration contract for both applications.</td>
+          <td><code>00207022</code>, <code>13d778a4</code></td>
+      </tr>
+      <tr>
+          <td>Kubelet ServiceAccount authentication</td>
+          <td>Access kubelet HTTPS with the Pod ServiceAccount Token, adding CA paths, server addresses, and fine-grained permissions.</td>
+          <td><code>dedbe6e2</code>, <code>53272489</code></td>
+      </tr>
+      <tr>
+          <td>Least-privilege Helm deployment</td>
+          <td>Provide optional ServiceAccounts and kubelet RBAC with permission resource names isolated by release.</td>
+          <td><code>628fd478</code>, <code>ab3ed53b</code></td>
+      </tr>
+      <tr>
+          <td>Functional test module selection</td>
+          <td>Add <code>EnabledModules</code> to initialize only selected modules; a nonempty list overrides blacklists and <code>--disable-tracing</code>, taking effect after restart.</td>
+          <td><code>a9fa00e4</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="3-bug-fixes">3. Bug Fixes</h3>
+<h4 id="cpu-and-scheduling">CPU and scheduling</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CPU utilization underflow</td>
+          <td>Reset baselines when cumulative counters regress to prevent unsigned subtraction from producing extreme utilization values.</td>
+          <td><code>f30a4bbd</code>, <code>a54b016a</code></td>
+      </tr>
+      <tr>
+          <td>Stale CPU utilization</td>
+          <td>Update accounting baselines and cap saturated utilization at 100% instead of retaining previous values.</td>
+          <td><code>7a3c6f20</code></td>
+      </tr>
+      <tr>
+          <td>Negative cgroup v1 CPU statistics</td>
+          <td>Ignore unusable negative statistics while retaining valid counters and format or overflow errors.</td>
+          <td><code>00bef9a9</code></td>
+      </tr>
+      <tr>
+          <td>cpuacct reads</td>
+          <td>Read usage from the owning cpuacct controller when CPU and cpuacct are mounted separately.</td>
+          <td><code>0ddcce08</code></td>
+      </tr>
+      <tr>
+          <td>Sparse online CPU sets</td>
+          <td>Use the actual online CPU list on each collection instead of treating the CPU count as the maximum CPU ID.</td>
+          <td><code>63d99a13</code></td>
+      </tr>
+      <tr>
+          <td>Scheduler tick intervals</td>
+          <td>Measure the full tick interval, exclude normal NO_HZ idle tick suppression, and align thresholds, ABI, and event semantics.</td>
+          <td><code>60e62316</code>, <code>c486dcfd</code></td>
+      </tr>
+      <tr>
+          <td>Softirq probe compatibility</td>
+          <td>Choose a tick restart kprobe available on the running kernel, including older kernels such as Ubuntu 20.04&rsquo;s.</td>
+          <td><code>8a94084d</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame verifier compatibility</td>
+          <td>Bound CSS cache indices and retain masking and address calculation in a verifiable instruction sequence for older kernel verifiers.</td>
+          <td><code>7f7a8bf1</code>, <code>41ed8ed0</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame registration</td>
+          <td>Use the <code>sched_blame</code> registration key for both tracing and metrics so one disablement switches off both.</td>
+          <td><code>6e829fb6</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="network-metrics-and-packet-processing">Network metrics and packet processing</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Sockstat page size</td>
+          <td>Convert memory to bytes using the host&rsquo;s actual page size, correcting accounting on systems such as those with 64 KiB pages.</td>
+          <td><code>2efcb468</code></td>
+      </tr>
+      <tr>
+          <td>Sockstat byte overflow</td>
+          <td>Convert to floating point before multiplying page counts by page size to avoid integer overflow.</td>
+          <td><code>da49e202</code></td>
+      </tr>
+      <tr>
+          <td>TCP memory accounting</td>
+          <td>Convert TCP memory with the kernel page size and express usage as a percentage.</td>
+          <td><code>108a3b42</code>, <code>5faadbfd</code></td>
+      </tr>
+      <tr>
+          <td>Consistent netdev statistics</td>
+          <td>Align names and kernel aggregation semantics for counters shared by the procfs and netlink backends.</td>
+          <td><code>24667c55</code></td>
+      </tr>
+      <tr>
+          <td>Partial ARP failures</td>
+          <td>Continue collecting from other containers and the host after one container read fails, returning joined errors and valid samples.</td>
+          <td><code>4d4df938</code></td>
+      </tr>
+      <tr>
+          <td>Container exit races</td>
+          <td>Treat vanished per-container netstat or SNMP procfs files as absent samples, retaining host failures and other I/O errors.</td>
+          <td><code>c82bca7c</code></td>
+      </tr>
+      <tr>
+          <td>IPv4 Options</td>
+          <td>Upgrade gopacket to fix missing fixed-header fields or stale decoded values caused by EOL/NOP options.</td>
+          <td><code>80c3fc1d</code></td>
+      </tr>
+      <tr>
+          <td>Invalid packet filters</td>
+          <td>Return a specific filter error for malformed <code>net</code> operands instead of panicking on nil pointers in compound expressions.</td>
+          <td><code>5959591b</code></td>
+      </tr>
+      <tr>
+          <td>Compound packet filters</td>
+          <td>Parse boolean structure, compile leaves separately, and compose them correctly so protocol terms and AND/OR/NOT conditions are not dropped or miswired.</td>
+          <td><code>da6ed6d6</code></td>
+      </tr>
+      <tr>
+          <td>Dropwatch ABI validation</td>
+          <td>Validate rate-limit Map value sizes strictly, rejecting both truncated and oversized data.</td>
+          <td><code>a7151580</code>, <code>4e46911f</code></td>
+      </tr>
+      <tr>
+          <td>Dropwatch stop errors</td>
+          <td>Distinguish normal cancellation from interrupted reads while retaining concurrent output, reader, worker, and resource cleanup failures.</td>
+          <td><code>e2ccf526</code></td>
+      </tr>
+      <tr>
+          <td>Dropwatch time fields</td>
+          <td>Remove the obsolete public <code>ktime_ns</code> field and use UTC kernel observation timestamps consistently.</td>
+          <td><code>66524e19</code></td>
+      </tr>
+      <tr>
+          <td>TCP correlation status reads</td>
+          <td>Read Dropwatch status for every nonempty batch, including fully matched batches, and retain both write and status failures.</td>
+          <td><code>b7de5894</code></td>
+      </tr>
+      <tr>
+          <td>TCP correlation shutdown</td>
+          <td>Finalize pending retransmissions as unmatched on stop and save reasons and loss status instead of writing only raw pending events.</td>
+          <td><code>33166d82</code></td>
+      </tr>
+      <tr>
+          <td>TCP argument validation</td>
+          <td>Validate effective output, sources, and scalar options before compiling packet filters.</td>
+          <td><code>d6d778c7</code></td>
+      </tr>
+      <tr>
+          <td>TCP flag round trips</td>
+          <td>Correct TCP flag display after packet JSON serialization and deserialization.</td>
+          <td><code>30dcc764</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="gpu-hardware-and-kernel-events">GPU, hardware, and kernel events</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Empty GPU values</td>
+          <td>Skip Metax die clock metrics when no data is returned instead of accessing empty results.</td>
+          <td><code>c43ebb95</code></td>
+      </tr>
+      <tr>
+          <td>RAS capability checks</td>
+          <td>Check both RAS and MCE tracepoints so partial event availability does not lead to loading an incomplete object.</td>
+          <td><code>294f454b</code></td>
+      </tr>
+      <tr>
+          <td>RAS dynamic data bounds</td>
+          <td>Validate and clamp kernel-provided offsets, lengths, FRU strings, and hexadecimal payloads to prevent out-of-bounds slicing.</td>
+          <td><code>f2f172e9</code></td>
+      </tr>
+      <tr>
+          <td>Kmsg message truncation</td>
+          <td>Split the header only at the first semicolon, retaining subsequent semicolons in the message body.</td>
+          <td><code>e0d47255</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="containers-and-cgroups">Containers and cgroups</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Sidecar detection</td>
+          <td>Match container names exactly so substrings of <code>istio-proxy</code> are not misclassified as sidecars.</td>
+          <td><code>0573a77c</code></td>
+      </tr>
+      <tr>
+          <td>Container enum JSON</td>
+          <td>Accept lowercase values emitted by serialization and standard Kubernetes QoS spellings, fixing round-trip decoding.</td>
+          <td><code>b7ff0a19</code></td>
+      </tr>
+      <tr>
+          <td>Kubelet response limits</td>
+          <td>Bound successful and error response reads, retain limited error previews, and rate-limit repeated oversized-response warnings.</td>
+          <td><code>1c0c88e1</code>, <code>f5f9585e</code>, <code>d7ca630c</code></td>
+      </tr>
+      <tr>
+          <td>Delayed container deletion</td>
+          <td>Continue reconciliation when kubelet metadata lags CSS events and periodically remove stale container records.</td>
+          <td><code>cd190a2b</code></td>
+      </tr>
+      <tr>
+          <td>cgroup controller mappings</td>
+          <td>Resolve controller IDs from BTF, normalize <code>io</code> and <code>blkio</code>, reject ambiguous mappings, and verify live kernel identities.</td>
+          <td><code>171ed8b4</code>, <code>4e4f8a57</code>, <code>362f481f</code></td>
+      </tr>
+      <tr>
+          <td>Requested controller synchronization</td>
+          <td>Use the requested controller for local cgroup v1 CSS synchronization so memory profiling does not synchronize the CPU hierarchy.</td>
+          <td><code>673ffd97</code></td>
+      </tr>
+      <tr>
+          <td>CSS identity reuse</td>
+          <td>Validate the cgroup instance behind each CSS address and require complete local identities to prevent attribution to deleted containers after address reuse.</td>
+          <td><code>569a4ed0</code>, <code>c8e43aa4</code>, <code>4683148a</code>, <code>32efd93b</code></td>
+      </tr>
+      <tr>
+          <td>CSS startup discovery</td>
+          <td>Notify, drain, and cache CSS events incrementally while discovering existing cgroups, avoiding perf ring overflow during batch discovery and removing fixed waits.</td>
+          <td><code>ca09e19a</code></td>
+      </tr>
+      <tr>
+          <td>CSS retry rollback</td>
+          <td>Revert repeated full scans based only on global sample loss; use incremental notifications and draining without blocking discovery after three failed scans.</td>
+          <td><code>0bcfb12a</code>, <code>894439d9</code>, <code>ca09e19a</code></td>
+      </tr>
+      <tr>
+          <td>cgroup v2 paths</td>
+          <td>Reuse verified kernel cgroup paths to support layouts that differ from the current kubelet driver&rsquo;s expectations.</td>
+          <td><code>0d06e6a1</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="namespaces-and-process-information">Namespaces and process information</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Network namespace restoration</td>
+          <td>Restore the calling thread&rsquo;s original namespace after netns cookie lookup, retiring workers if restoration fails.</td>
+          <td><code>532a8303</code>, <code>e4441077</code></td>
+      </tr>
+      <tr>
+          <td>UTS namespace restoration</td>
+          <td>Switch and restore UTS namespaces on short-lived workers so calling threads do not remain in target container namespaces.</td>
+          <td><code>56646f82</code></td>
+      </tr>
+      <tr>
+          <td>Bounded command-line reads</td>
+          <td>Read only the first 128 bytes used for display, preserving truncation, empty input, and NUL replacement semantics.</td>
+          <td><code>468b6706</code></td>
+      </tr>
+      <tr>
+          <td>PID file locks</td>
+          <td>Acquire the lock before truncation and unlink the locked inode before releasing it so contenders cannot corrupt the owner&rsquo;s PID or lock semantics.</td>
+          <td><code>6a9bd2e6</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="bpf-probes-and-resource-cleanup">BPF probes and resource cleanup</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Tracepoint argument offsets</td>
+          <td>Use CO-RE to read the actual <code>trace_entry</code> size and handle argument shifts caused by vendor kernel header extensions.</td>
+          <td><code>e91942de</code></td>
+      </tr>
+      <tr>
+          <td>BPF cancellation cleanup</td>
+          <td>Wait for detachment and return cleanup errors before closing objects after cancellation, retaining active leases until use ends.</td>
+          <td><code>7bce23e0</code>, <code>b7dd61d1</code></td>
+      </tr>
+      <tr>
+          <td>BPF Close errors</td>
+          <td>Propagate BPF shutdown failures from native profiler stop methods instead of only logging cleanup failures.</td>
+          <td><code>411fd18e</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="memory-metrics-and-spike-detection">Memory metrics and spike detection</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Stale OOM counters</td>
+          <td>Remove counters for exited containers during scrapes instead of retaining them beyond the container lifecycle.</td>
+          <td><code>69c58b68</code>, <code>682a8b58</code></td>
+      </tr>
+      <tr>
+          <td>Memory spike window bounds</td>
+          <td>Bound history allocation for <code>SlidingWindowLength</code>; retain a configurable window with a default of 60 and maximum of 86400 samples.</td>
+          <td><code>56b2e4b6</code>, <code>a0b450c0</code>, <code>9230dc2a</code>, <code>0ab7dc44</code>, <code>0ce3f614</code></td>
+      </tr>
+      <tr>
+          <td>Memory spike pidfd leaks</td>
+          <td>Upgrade gopsutil and release process handles explicitly to prevent pidfd accumulation during frequent process ranking with inactive GC.</td>
+          <td><code>716f65d0</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="io-and-device-health">I/O and device health</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>I/O file paths</td>
+          <td>Allow entries with only block-layer data to initialize file paths so matched file attribution is retained.</td>
+          <td><code>5477055c</code></td>
+      </tr>
+      <tr>
+          <td>I/O partition device numbers</td>
+          <td>Read the request partition&rsquo;s complete dev_t directly instead of reconstructing device identity through minor-number arithmetic.</td>
+          <td><code>5209f757</code></td>
+      </tr>
+      <tr>
+          <td>I/O read/write direction</td>
+          <td>Pass direction from the read or write probe entry instead of relying on iterator field layouts that vary across kernels.</td>
+          <td><code>95c2364b</code></td>
+      </tr>
+      <tr>
+          <td>Direct I/O detection</td>
+          <td>Use file flags and the target architecture&rsquo;s O_DIRECT constant to avoid misclassifying synchronous writes as Direct I/O.</td>
+          <td><code>a199e812</code></td>
+      </tr>
+      <tr>
+          <td>Block device file attribution</td>
+          <td>Retain the matched request device number for device inodes instead of replacing it with the bdevfs superblock device number.</td>
+          <td><code>f00e8364</code></td>
+      </tr>
+      <tr>
+          <td>I/O collection duration</td>
+          <td>Start the collection timer after probe attachment so initialization does not consume the requested window.</td>
+          <td><code>8bb56bfd</code></td>
+      </tr>
+      <tr>
+          <td>I/O attachment failure cleanup</td>
+          <td>Capture the opened perf reader in defer to avoid cleanup panics after a named return value is overwritten with nil.</td>
+          <td><code>9cf08194</code></td>
+      </tr>
+      <tr>
+          <td>I/O metric error propagation</td>
+          <td>Return container Map read or decode failures instead of silently losing container latency metrics.</td>
+          <td><code>59057c85</code></td>
+      </tr>
+      <tr>
+          <td>I/O recovery windows</td>
+          <td>Discard invalid intervals and rebuild baselines after failed windows, counter rollback, or device identity changes to prevent accumulation across devices.</td>
+          <td><code>f980deff</code>, <code>2774496c</code></td>
+      </tr>
+      <tr>
+          <td>I/O ARM64 support</td>
+          <td>Remove hard-coded architecture restrictions and check symbols, BTF, and hooks instead; read LR directly on ARM64.</td>
+          <td><code>dd830268</code></td>
+      </tr>
+      <tr>
+          <td>IOCOST CO-RE tests</td>
+          <td>Use ARM64 register layouts and array accessors while retaining independent offset checks.</td>
+          <td><code>19159ab1</code></td>
+      </tr>
+      <tr>
+          <td>Unsupported IOCOST classification</td>
+          <td>Keep <code>ErrNotSupported</code> as the sole cause when kernel hooks are missing so capability limits are not treated as ordinary failures.</td>
+          <td><code>9869ed28</code></td>
+      </tr>
+      <tr>
+          <td>SCSI event layouts</td>
+          <td>Read stable SCSI fields using the actual trace_entry size and alignment, handling vendor kernel extensions to the common header.</td>
+          <td><code>fd9bfdf8</code></td>
+      </tr>
+      <tr>
+          <td>SCSI health false positives</td>
+          <td>Remove dispatch rejection events that the kernel normally requeues, retaining timeouts and block I/O errors.</td>
+          <td><code>3217c250</code></td>
+      </tr>
+      <tr>
+          <td>Legacy smartctl</td>
+          <td>Fall back to <code>-H</code> text health output when the JSON option is explicitly rejected, remembering the format for later requests.</td>
+          <td><code>dcf7c225</code></td>
+      </tr>
+      <tr>
+          <td>MD removal races</td>
+          <td>Retry snapshots when a member directory remains but its state attribute has disappeared, retaining previous state to report removal correctly.</td>
+          <td><code>d8d07aa7</code></td>
+      </tr>
+      <tr>
+          <td>Unused XFS statistics</td>
+          <td>Parse only required statistic groups so extra labels or large counters on newer kernels do not fail the entire collection.</td>
+          <td><code>7c1ca73b</code></td>
+      </tr>
+      <tr>
+          <td>I/O exit classification</td>
+          <td>Treat pure attachment cancellation during shutdown as a clean exit while retaining independent attachment and cleanup errors.</td>
+          <td><code>dcae3d03</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="native-sampling-and-process-discovery">Native sampling and process discovery</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Non-XFS symbol resolution</td>
+          <td>Allow executables outside XFS to use ELF cache keys without a mount key when other XFS mounts exist.</td>
+          <td><code>a732b497</code></td>
+      </tr>
+      <tr>
+          <td>Duplicate native physical memory conversion</td>
+          <td>Convert pages to bytes only once across aggregation and emission, preventing physical allocation and usage from being multiplied by page size again.</td>
+          <td><code>3e94eaf0</code></td>
+      </tr>
+      <tr>
+          <td>Folio page counts</td>
+          <td>Count the actual base pages in each folio so large folios and THPs are not counted as single pages.</td>
+          <td><code>dde19860</code></td>
+      </tr>
+      <tr>
+          <td>Off-CPU reader errors</td>
+          <td>Propagate non-cancellation read and decode failures instead of leaving collection running without valid output or retrying in a tight loop.</td>
+          <td><code>bdeaca7c</code></td>
+      </tr>
+      <tr>
+          <td>Perf loss classification</td>
+          <td>Return decoded events, lost sample counts, and genuine errors separately, accounting for lost records during draining.</td>
+          <td><code>55dc1768</code></td>
+      </tr>
+      <tr>
+          <td>Native collection readiness</td>
+          <td>Create readers before attaching BPF so early workload events are retained after readiness is announced.</td>
+          <td><code>e86a84b8</code></td>
+      </tr>
+      <tr>
+          <td>Native double-buffer synchronization</td>
+          <td>Wait for a kernel grace period before draining a frozen ring so unfinished BPF writes cannot arrive in an already-reset buffer.</td>
+          <td><code>36726b23</code></td>
+      </tr>
+      <tr>
+          <td>Physical memory sample loss</td>
+          <td>Drain only currently available events from frozen rings and combine same-source physical usage events within each batch, avoiding an extra 500ms wait.</td>
+          <td><code>c04a42bc</code></td>
+      </tr>
+      <tr>
+          <td>Physical memory snapshot semantics</td>
+          <td>Treat physical_usage as sampled live bytes with signed totals across windows, publishing idle and zero snapshots; use the latest observation per task instead of summing snapshots, avoid probability extrapolation, and fail on known loss.</td>
+          <td><code>86cdec1e</code></td>
+      </tr>
+      <tr>
+          <td>Sample queue backpressure</td>
+          <td>Wait for consumption or cancellation when the queue is temporarily full instead of failing collection during physical usage bursts.</td>
+          <td><code>6f23ca96</code></td>
+      </tr>
+      <tr>
+          <td>Missing BPF stacks</td>
+          <td>Treat empty Map lookup results as missing keys to allow retained-memory stack fallback, distinguishing malformed data and backend errors.</td>
+          <td><code>c14cdfbd</code></td>
+      </tr>
+      <tr>
+          <td>Combined native filters</td>
+          <td>Preserve combined native CPU target conditions instead of allowing filters to overwrite one another.</td>
+          <td><code>35b22184</code>, <code>c9507846</code></td>
+      </tr>
+      <tr>
+          <td>Off-CPU source CPU attribution</td>
+          <td>Carry source CPU identity from BPF events into Profile labels so Off-CPU and On-CPU share the same CPU dimension.</td>
+          <td><code>dba0276e</code></td>
+      </tr>
+      <tr>
+          <td>Container process grouping</td>
+          <td>Group processes by container root to correct target discovery and grouping.</td>
+          <td><code>2200be3e</code></td>
+      </tr>
+      <tr>
+          <td>Deleted executable matching</td>
+          <td>Normalize kernel deleted markers in <code>/proc</code> paths so binary name and path filters and runtime detection remain usable.</td>
+          <td><code>7ee5c471</code>, <code>dd390b89</code>, <code>8b5c0df2</code></td>
+      </tr>
+      <tr>
+          <td>External tool permissions</td>
+          <td>Preserve source file modes when copying tools or overwriting destinations so executable bits are retained.</td>
+          <td><code>44d1206e</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="python-and-java-sampling">Python and Java sampling</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Mixed Python stdout</td>
+          <td>Receive py-spy samples separately through memfd, isolating status output and bounded stderr from sample data.</td>
+          <td><code>dd2a817d</code></td>
+      </tr>
+      <tr>
+          <td>System Python interpreters</td>
+          <td>Support <code>platform-python</code> consistently in executable validation, metadata parsing, and container discovery.</td>
+          <td><code>a4e94b72</code>, <code>0b10615b</code>, <code>c3a9d90a</code></td>
+      </tr>
+      <tr>
+          <td>Normal Python stops</td>
+          <td>Retain final samples through normal finalization when graceful stop arrives late or races startup.</td>
+          <td><code>c45e6abd</code>, <code>4ab587e1</code></td>
+      </tr>
+      <tr>
+          <td>Java entry detection</td>
+          <td>Skip all launcher option values so arguments such as <code>java.sql</code> are not mistaken for entry points.</td>
+          <td><code>ccf1157f</code></td>
+      </tr>
+      <tr>
+          <td>Java Agent rollback</td>
+          <td>Roll back installed libraries if deployment to a later target fails, deduplicate directories by filesystem identity, and retain handles for cleanup.</td>
+          <td><code>1b1edf6f</code>, <code>47dabdbf</code></td>
+      </tr>
+      <tr>
+          <td>Continuous Java windows</td>
+          <td>Use streaming aggregation for periodic Java CPU and memory output, publishing windows during collection and draining on completion.</td>
+          <td><code>e42d636a</code></td>
+      </tr>
+      <tr>
+          <td>Java frame domains</td>
+          <td>Use <code>collapsed,dot</code> so allocation color suffixes are not mistaken for kernel frame markers.</td>
+          <td><code>e8f6c1e4</code></td>
+      </tr>
+      <tr>
+          <td>Missing Java groups</td>
+          <td>Include all unique Java entries in sorted flame graph group names so different entry points are not merged.</td>
+          <td><code>5b3d878c</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="profile-queries-and-result-export">Profile queries and result export</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Final result export</td>
+          <td>Use a context that permits final snapshot completion and propagate export failures into stop results instead of logging errors while reporting success.</td>
+          <td><code>55c71ea2</code>, <code>feb46b11</code></td>
+      </tr>
+      <tr>
+          <td>Empty window parsing</td>
+          <td>Skip process windows without samples instead of parsing JSON envelopes as collapsed stacks, preserving adjacent windows.</td>
+          <td><code>13442bb4</code></td>
+      </tr>
+      <tr>
+          <td>Periodless profile merging</td>
+          <td>Fill missing PeriodType metadata from the requested Profile type at the query boundary, preserving sample values and avoiding HTTP 500 on flame graph merges.</td>
+          <td><code>5f308da7</code></td>
+      </tr>
+      <tr>
+          <td>Profile type consistency</td>
+          <td>Validate type components, selectors, and returned sample names and units, rejecting type conflicts.</td>
+          <td><code>22064780</code></td>
+      </tr>
+      <tr>
+          <td>Memory mode distinctions</td>
+          <td>Assign separate query and pprof sample types to native and Java memory modes, rejecting unknown modes.</td>
+          <td><code>d4c8fab6</code></td>
+      </tr>
+      <tr>
+          <td>Profile namespace filtering</td>
+          <td>Support container host namespace labels in public metadata and pass them to exact-match storage filters.</td>
+          <td><code>474920b1</code></td>
+      </tr>
+      <tr>
+          <td>Conflicting duplicate labels</td>
+          <td>Reject contradictory matchers for the same label and validate operators before wildcard handling instead of silently using the final value.</td>
+          <td><code>14897742</code></td>
+      </tr>
+      <tr>
+          <td>Empty LabelNames requests</td>
+          <td>Accept valid zero-byte default protobuf requests while preserving required-body constraints on other queries.</td>
+          <td><code>ef15dde9</code></td>
+      </tr>
+      <tr>
+          <td>Flame graph node limits</td>
+          <td>Pass requested <code>max_nodes</code> to the renderer, retaining total samples when pruning low-weight branches.</td>
+          <td><code>92197d9e</code>, <code>12382852</code></td>
+      </tr>
+      <tr>
+          <td>Flame graph widths</td>
+          <td>Calculate absolute proportions against all Profile samples so children do not fill parents that have self time.</td>
+          <td><code>d9aa0594</code></td>
+      </tr>
+      <tr>
+          <td>PPROF frame identity</td>
+          <td>Distinguish locations by original frame identity and user/kernel domain so shared dictionaries do not merge frames from different domains.</td>
+          <td><code>5500266a</code></td>
+      </tr>
+      <tr>
+          <td>Speedscope frame identity</td>
+          <td>Distinguish real kernel domains from display suffixes in user symbols, preserving dictionary changes across windows and sample weights.</td>
+          <td><code>56aed3bb</code></td>
+      </tr>
+      <tr>
+          <td>Speedscope cancellation</td>
+          <td>Check cancellation at creation, encoding, and final-write boundaries while retaining independent write failures.</td>
+          <td><code>bba4387a</code></td>
+      </tr>
+      <tr>
+          <td>Speedscope error context</td>
+          <td>Include container, Profile, labels, and sample units in validation errors, adding weight overflow and source-line bounds checks.</td>
+          <td><code>cc3e5260</code></td>
+      </tr>
+      <tr>
+          <td>Folded output</td>
+          <td>Normalize semicolons and newlines only during text serialization, retaining complete structured symbols internally.</td>
+          <td><code>987eab8b</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="symbol-resolution-and-terminal-tools">Symbol resolution and terminal tools</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Readable C++ symbols</td>
+          <td>Demangle on demand and cache display names instead of preprocessing entire large ELF files and delaying collection.</td>
+          <td><code>e0f31e9f</code></td>
+      </tr>
+      <tr>
+          <td>ELF resource bounds</td>
+          <td>Limit cumulative symbol, string, and version metadata parsing resources without blocking other sources when one exceeds its budget.</td>
+          <td><code>f3675518</code></td>
+      </tr>
+      <tr>
+          <td>Terminal bar overflow</td>
+          <td>Use bounded multiplication and division for large sample weights so intermediate overflow does not make bars too narrow.</td>
+          <td><code>4a95335e</code></td>
+      </tr>
+      <tr>
+          <td>Terminal search and zoom</td>
+          <td>Recompute search matches after zoom changes so newly visible sibling branches can be highlighted and navigated.</td>
+          <td><code>a00fea0a</code></td>
+      </tr>
+      <tr>
+          <td>Terminal function navigation</td>
+          <td>Separate grouping choices from the default view and skip synthetic group nodes to locate real function frames with matching names.</td>
+          <td><code>8d474a28</code></td>
+      </tr>
+      <tr>
+          <td>Saving terminal results</td>
+          <td>Save samples atomically before opening the viewer, preserve existing files when preparation fails or is canceled, and report empty collections explicitly.</td>
+          <td><code>26d054e1</code></td>
+      </tr>
+      <tr>
+          <td>JSON conversion failures</td>
+          <td>Build the Profile before opening output files to avoid truncating existing results or creating empty files.</td>
+          <td><code>9ea971c4</code></td>
+      </tr>
+      <tr>
+          <td>Stop signal lifecycle</td>
+          <td>Handle signals from startup through cleanup, distinguishing graceful stop from forced abort on a second signal, and validate IRQ input file types.</td>
+          <td><code>c3173442</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="runtime-memory-snapshots">Runtime memory snapshots</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Runtime process identity</td>
+          <td>Validate process instances using raw procfs start ticks, including valid zero values, to prevent PID reuse errors.</td>
+          <td><code>c7cbbe4b</code>, <code>721937ae</code></td>
+      </tr>
+      <tr>
+          <td>Go heap sample publication</td>
+          <td>Read only published runtime counters so unmatched allocation cycles are not counted as in-use memory.</td>
+          <td><code>f89c874b</code></td>
+      </tr>
+      <tr>
+          <td>Go PIE relocation</td>
+          <td>Bind mappings by device and inode and calculate load bias from executable mappings, handling additional read-only mappings and splits within segments.</td>
+          <td><code>9dcb2409</code>, <code>b714d26a</code></td>
+      </tr>
+      <tr>
+          <td>Mapped path preservation</td>
+          <td>Preserve whitespace and trailing carriage returns in <code>/proc/maps</code> paths, splitting records only on LF.</td>
+          <td><code>f88a2d77</code>, <code>b51a2d68</code></td>
+      </tr>
+      <tr>
+          <td>HotSpot object retention</td>
+          <td>Retain fixed-size ordinary finalizable instances with slow-allocation flags, correcting ordinary and humongous object scans.</td>
+          <td><code>c4e16ce2</code></td>
+      </tr>
+      <tr>
+          <td>HotSpot failure classification</td>
+          <td>Preserve metadata read failures and bound cross-page strings and address arithmetic instead of misclassifying read faults as unsupported layouts.</td>
+          <td><code>31a03a47</code></td>
+      </tr>
+      <tr>
+          <td>CPython interpreter chains</td>
+          <td>Reject cycles and invalid or unreadable successors instead of reporting complete statistics after incomplete traversal.</td>
+          <td><code>01e553e7</code></td>
+      </tr>
+      <tr>
+          <td>CPython runtime ownership</td>
+          <td>Check runtime back-pointers on candidate interpreters so nearby allocations are not mistaken for interpreters.</td>
+          <td><code>8da7b9b6</code></td>
+      </tr>
+      <tr>
+          <td>CPython Top-K</td>
+          <td>Select results with a bounded heap after complete aggregation, limiting output while preserving partial status and equal-weight ordering.</td>
+          <td><code>61704059</code></td>
+      </tr>
+      <tr>
+          <td>Python type names</td>
+          <td>Retain <code>ht_qualname</code> and module information so types such as nested classes remain distinguishable in snapshots.</td>
+          <td><code>754fd787</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot startup logs</td>
+          <td>Use debug logs while the initial container view is unavailable, retaining warnings for loss of an established view and real collection failures.</td>
+          <td><code>5ea5971c</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="task-lifecycles-and-apis">Task lifecycles and APIs</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Stopped task outcomes</td>
+          <td>Use successful Stop intent to determine the stopped outcome even if a gracefully stopped tool exits nonzero; report stop errors only when Stop fails.</td>
+          <td><code>4ff72e34</code></td>
+      </tr>
+      <tr>
+          <td>Shutdown error boundary</td>
+          <td>Return ErrShuttingDown only when task creation is rejected during shutdown; preserve context errors for internal supervisor cancellation.</td>
+          <td><code>9420f02c</code></td>
+      </tr>
+      <tr>
+          <td>Concurrent task state</td>
+          <td>Serialize supervisor and stop-request state transitions, publishing in-memory state only after persistence succeeds.</td>
+          <td><code>a6bac60a</code></td>
+      </tr>
+      <tr>
+          <td>Task storage conflicts</td>
+          <td>Use internal revisions to detect concurrent writes with unchanged status and reload durable state after conflicts.</td>
+          <td><code>05025683</code>, <code>dc70bcb3</code></td>
+      </tr>
+      <tr>
+          <td>Supervisor retries</td>
+          <td>Use polling intervals after errors so expired business deadlines do not trigger tight retry loops.</td>
+          <td><code>dc70bcb3</code></td>
+      </tr>
+      <tr>
+          <td>Lost Operation detection</td>
+          <td>Base classification on durable StartedAt state so it remains consistent across Apiserver restarts.</td>
+          <td><code>849518da</code></td>
+      </tr>
+      <tr>
+          <td>Missing supervisor state</td>
+          <td>Distinguish missing runtime state from storage failures so clients can identify retryable tasks.</td>
+          <td><code>a7b4fb0b</code></td>
+      </tr>
+      <tr>
+          <td>Recovery failure cleanup order</td>
+          <td>Drain task supervisors before closing storage so active goroutines do not access closed backends.</td>
+          <td><code>2e56dcd2</code></td>
+      </tr>
+      <tr>
+          <td>Node response validation</td>
+          <td>Validate identities and timestamps required for Operation state, bound response bodies, and distinguish protocol errors from transport read failures.</td>
+          <td><code>47276e16</code>, <code>cab5016a</code></td>
+      </tr>
+      <tr>
+          <td>Collection admission without storage</td>
+          <td>Reject profiling APIs and related daemon collection when result storage is unconfigured, returning stable unavailable errors.</td>
+          <td><code>4f758325</code>, <code>05e4e475</code></td>
+      </tr>
+      <tr>
+          <td>Nonpositive collection durations</td>
+          <td>Reject zero, negative, and overflowing durations at Node and Apiserver boundaries instead of launching <code>--duration 0</code>.</td>
+          <td><code>afa06dc5</code>, <code>23eb0d31</code></td>
+      </tr>
+      <tr>
+          <td>Consistent pagination limits</td>
+          <td>Use shared defaults and maximums, reject out-of-range and explicit zero limits, and bound raw Profile pages before decoding.</td>
+          <td><code>49796141</code></td>
+      </tr>
+      <tr>
+          <td>Standalone result streams</td>
+          <td>Separate synchronously published Operation windows from standalone tool streams so standalone results are not exposed as partial Job results.</td>
+          <td><code>86d358aa</code></td>
+      </tr>
+      <tr>
+          <td>Zero-value subscription Hub</td>
+          <td>Lazily initialize the Map and default buffer on first subscription, making the zero value usable while preserving cancellation and fan-out semantics.</td>
+          <td><code>302b584a</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="managed-execution-and-toolstream">Managed execution and Toolstream</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Process group cleanup</td>
+          <td>Clean descendants before reaping exited leaders, serialize signals with PID retirement, and bound pipe draining for descendants that leave the group.</td>
+          <td><code>3960bd5e</code></td>
+      </tr>
+      <tr>
+          <td>Managed execution results</td>
+          <td>Unify immutable start, wait, and stop results, allow failed stops to be retried, and return result objects even for invalid synchronous command configurations.</td>
+          <td><code>04230a47</code>, <code>ffa1a983</code>, <code>2ff4058f</code></td>
+      </tr>
+      <tr>
+          <td>Preserving cancellation errors</td>
+          <td>Classify pure cancellation or timeout only when no independent execution, output, or cleanup failure exists, avoiding hidden faults.</td>
+          <td><code>39ac08e4</code>, <code>e3bcc616</code></td>
+      </tr>
+      <tr>
+          <td>UTF-8 diagnostic boundaries</td>
+          <td>Truncate tool diagnostics only at complete UTF-8 encoding boundaries.</td>
+          <td><code>d7bd2ffe</code></td>
+      </tr>
+      <tr>
+          <td>Toolstream handshake leaks</td>
+          <td>Close established connections when client handshakes fail to prevent file descriptor leaks.</td>
+          <td><code>542e01ce</code></td>
+      </tr>
+      <tr>
+          <td>Toolstream connection waits</td>
+          <td>Bound connection and handshake waits, covering failure cleanup and subsequent sends.</td>
+          <td><code>c321b3d0</code>, <code>0d805308</code>, <code>cfc5788f</code></td>
+      </tr>
+      <tr>
+          <td>Blocked Toolstream sends</td>
+          <td>Bound Send and Commit waits with socket deadlines, preserving timeout and cancellation causes and final event delivery.</td>
+          <td><code>a1faeb33</code></td>
+      </tr>
+      <tr>
+          <td>Toolstream shutdown races</td>
+          <td>Prevent connections accepted during shutdown from blocking service exit.</td>
+          <td><code>c758df57</code></td>
+      </tr>
+      <tr>
+          <td>Unix socket deletion</td>
+          <td>Clean sockets by their observed inode so stale listeners do not delete replacement paths created by other processes.</td>
+          <td><code>13fa3a25</code>, <code>98ed7e4a</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="automatic-tracing-and-grafana">Automatic tracing and Grafana</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CPU automatic tracing addresses</td>
+          <td>Fix missing custom-port propagation with default, wildcard, and custom-address regressions; later remove obsolete API address arguments and dependencies.</td>
+          <td><code>ed9705f4</code>, <code>b747b6e5</code>, <code>60fb82f7</code>, <code>7a6c4de6</code>, <code>9870fa47</code></td>
+      </tr>
+      <tr>
+          <td>Dload publication fallback</td>
+          <td>Save text events when Profile storage is absent or publication fails, retaining capture-time container metadata and acknowledged publication status.</td>
+          <td><code>d45cf8bf</code></td>
+      </tr>
+      <tr>
+          <td>Dload registration order</td>
+          <td>Register tracing during init and determine snapshot storage consistently at startup; require an explicit switch for snapshot publication.</td>
+          <td><code>6241017e</code></td>
+      </tr>
+      <tr>
+          <td>Dload publication errors</td>
+          <td>Log all publication failures at warning level with their causes instead of using inconsistent severities.</td>
+          <td><code>5cac9c99</code></td>
+      </tr>
+      <tr>
+          <td>Dload label discovery</td>
+          <td>Restrict discovery to supported Profile labels, including queries without a Profile type, to prevent obsolete labels from matching incorrectly.</td>
+          <td><code>dc58291e</code></td>
+      </tr>
+      <tr>
+          <td>IRQ flame graph groups</td>
+          <td>Restore category, task name, vector, and victim PID details with consistent Grafana and query grouping.</td>
+          <td><code>8ff6cac8</code>, <code>b72ff6ca</code></td>
+      </tr>
+      <tr>
+          <td>Flame graph group display</td>
+          <td>Use consistent bracketed labels across CPU, IRQ, and Dload while retaining Dload scope and IRQ context.</td>
+          <td><code>088c476a</code>, <code>7a6d36d9</code></td>
+      </tr>
+      <tr>
+          <td>Grafana viewport sizing</td>
+          <td>Fit flame graphs to remaining viewport space, scroll deeper stacks within panels, and reduce unrelated summary space.</td>
+          <td><code>f0670846</code></td>
+      </tr>
+      <tr>
+          <td>Grafana query context</td>
+          <td>Discover labels in the current task scope, removing invalid or duplicate container conditions and redundant fullscreen links.</td>
+          <td><code>0468b656</code></td>
+      </tr>
+      <tr>
+          <td>Grafana sample descriptions</td>
+          <td>Clarify collection windows, sample counts, and current-bucket loss before filtering.</td>
+          <td><code>96a472bd</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="storage-and-queries">Storage and queries</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Missing Elasticsearch indices</td>
+          <td>Treat absent indices as empty collections so fresh startup and readiness do not require precreated indices.</td>
+          <td><code>f786d7ef</code></td>
+      </tr>
+      <tr>
+          <td>Exact Elasticsearch fields</td>
+          <td>Match configured fields and dynamic keyword subfields to keep request IDs and other strings exact.</td>
+          <td><code>3ea5b8aa</code></td>
+      </tr>
+      <tr>
+          <td>Incomplete Elasticsearch results</td>
+          <td>Do not report complete success for HTTP-success responses with timeouts, failed shards, or incomplete count or terms results.</td>
+          <td><code>c7a3e5aa</code>, <code>dc27d9fd</code></td>
+      </tr>
+      <tr>
+          <td>Elasticsearch write responses</td>
+          <td>Preserve primary write success and log replica failures separately; retain structured causes in HTTP errors with bounded raw diagnostics.</td>
+          <td><code>dc27d9fd</code></td>
+      </tr>
+      <tr>
+          <td>Cross-backend filtering</td>
+          <td>Align empty-string, existence, inequality, and integer-boundary semantics, excluding missing or null fields from ordinary not-equal matches.</td>
+          <td><code>5666cbef</code>, <code>442794bb</code>, <code>e56767c8</code></td>
+      </tr>
+      <tr>
+          <td>UTC storage timestamps</td>
+          <td>Use fixed-nanosecond UTC text for SQLite indices and queries so adjacent nanoseconds remain distinct and text order matches chronological order.</td>
+          <td><code>c5406ab3</code></td>
+      </tr>
+      <tr>
+          <td>LocalFile concurrency</td>
+          <td>Protect writer-cache reads with a read lock and double-check misses under a write lock to prevent concurrent Map access crashes.</td>
+          <td><code>6d167167</code></td>
+      </tr>
+      <tr>
+          <td>Invalid document side effects</td>
+          <td>Validate a timestamped copy and modify the caller&rsquo;s document only on success, avoiding timestamp changes on failed saves.</td>
+          <td><code>fc4d7967</code></td>
+      </tr>
+      <tr>
+          <td>Storage write cancellation</td>
+          <td>Propagate lifecycle contexts through tracing writes so backend operations do not continue after shutdown.</td>
+          <td><code>82f10c11</code></td>
+      </tr>
+      <tr>
+          <td>Query error boundaries</td>
+          <td>Convert storage and Prometheus errors at the service boundary, preserving cancellation and partial results without exposing backend internal types.</td>
+          <td><code>d6dbac2d</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="authentication-and-deployment-configuration">Authentication and deployment configuration</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Issue</th>
+          <th>Fix</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Authentication path wildcards</td>
+          <td>Match recursive permissions by complete path segments and retain suffix constraints so sibling routes do not inherit authorization incorrectly.</td>
+          <td><code>72183f23</code></td>
+      </tr>
+      <tr>
+          <td>Token comparison</td>
+          <td>Use digests and constant-time comparison for user Bearer Tokens to avoid timing differences from raw string Map comparisons.</td>
+          <td><code>0253c711</code></td>
+      </tr>
+      <tr>
+          <td>Kubelet certificate verification</td>
+          <td>Use CA trust, a minimum of TLS 1.2, and strict certificate verification in ServiceAccount mode instead of reusing insecure transports.</td>
+          <td><code>8eb7b2ad</code></td>
+      </tr>
+      <tr>
+          <td>Kubelet SAN matching</td>
+          <td>Allow kubelet access by node IP or DNS instead of forcing 127.0.0.1 when it does not match the server certificate.</td>
+          <td><code>9a81dd4f</code></td>
+      </tr>
+      <tr>
+          <td>Helm RBAC collisions</td>
+          <td>Include release identity in permission resource names to avoid truncation collisions across namespaces, and reject the default ServiceAccount.</td>
+          <td><code>ab3ed53b</code></td>
+      </tr>
+      <tr>
+          <td>Configuration symlinks</td>
+          <td>Update the real target atomically while preserving configuration symlinks; reject broken links instead of overwriting them.</td>
+          <td><code>0db15b5c</code>, <code>c42ebaaa</code></td>
+      </tr>
+      <tr>
+          <td>Legacy I/O blacklists</td>
+          <td>Normalize four legacy collector names on load, update, and persistence so upgrades do not unexpectedly enable disabled collectors.</td>
+          <td><code>747303b9</code></td>
+      </tr>
+      <tr>
+          <td>Default value comments</td>
+          <td>Correct CPUIdle UsageThreshold and Ascend EnablePCIe comments to match code defaults.</td>
+          <td><code>5827465e</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="4-additional-tests-and-regression-coverage">4. Additional Tests and Regression Coverage</h3>
+<h4 id="scheduling-and-container-lifecycles">Scheduling and container lifecycles</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Scheduler tick attachment</td>
+          <td>Verify BPF loading, attachment, and continued activity on supported real kernels.</td>
+          <td><code>4f833934</code></td>
+      </tr>
+      <tr>
+          <td>Scheduler tick reporting</td>
+          <td>Verify persisted events, kernel stacks, and symbol resolution without disabling host interrupts.</td>
+          <td><code>120f5cc1</code>, <code>a1e74a8e</code>, <code>786adf26</code></td>
+      </tr>
+      <tr>
+          <td>Scheduler tick thresholds</td>
+          <td>Check high-threshold suppression before low-threshold reporting and update assertions for new time fields.</td>
+          <td><code>e2afbee2</code>, <code>6129368f</code></td>
+      </tr>
+      <tr>
+          <td>Live CSS events</td>
+          <td>Verify startup synchronization, update and deletion events, and BPF/Go ABI payloads against real cgroup hierarchies.</td>
+          <td><code>f8d96483</code>, <code>f9753737</code>, <code>32cbde8c</code>, <code>e1787e87</code></td>
+      </tr>
+      <tr>
+          <td>Batch container startup discovery</td>
+          <td>Start bamai with 50 existing containers and verify complete API discovery and actual exit status.</td>
+          <td><code>ca09e19a</code></td>
+      </tr>
+      <tr>
+          <td>Container and FD lifecycles</td>
+          <td>Create and delete containers in batches, checking event observation, metadata, resource cleanup, and file descriptor lifecycles.</td>
+          <td><code>12786620</code>, <code>4b53058f</code>, <code>375b6c14</code></td>
+      </tr>
+      <tr>
+          <td>Container deletion and CSS reuse</td>
+          <td>Verify that deletion during collection does not attribute samples from a new container reusing an address to the old target.</td>
+          <td><code>569a4ed0</code></td>
+      </tr>
+      <tr>
+          <td>Runtime cgroup limits</td>
+          <td>Verify inherited membership, startup and running CPU/memory limits, configuration changes after restart, and graceful cleanup on v1/v2.</td>
+          <td><code>d39dd0c5</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="node-api-and-profiling-contracts">Node API and profiling contracts</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Node container queries</td>
+          <td>Cover existing and temporary containers, memory metric scope, and propagation of kubelet query and cleanup failures.</td>
+          <td><code>c3bec618</code>, <code>9f65d927</code></td>
+      </tr>
+      <tr>
+          <td>Node CloudEvents contract</td>
+          <td>Cover Bearer authentication, argument validation, stream admission limits, SSE headers, heartbeats, and subscription termination.</td>
+          <td><code>4b3d5557</code>, <code>a440a8aa</code></td>
+      </tr>
+      <tr>
+          <td>Node configuration contract</td>
+          <td>Cover rejected requests, removal of old routes, empty 204 success responses, and persisted typed values.</td>
+          <td><code>b78f7b29</code></td>
+      </tr>
+      <tr>
+          <td>Node API isolation</td>
+          <td>Disable unrelated collectors in API contract tests so kernel capability differences do not affect interface verification.</td>
+          <td><code>f40fa15e</code></td>
+      </tr>
+      <tr>
+          <td>Missing storage diagnostics</td>
+          <td>Make integration tests explicitly report why profiling is disabled when result storage is unconfigured.</td>
+          <td><code>b8afa529</code></td>
+      </tr>
+      <tr>
+          <td>Operation lifecycle</td>
+          <td>Cover asynchronous stopping, partial-result cleanup, rejected reads after stop, capacity rejection, and responses for unavailable tracing execution.</td>
+          <td><code>297b987d</code></td>
+      </tr>
+      <tr>
+          <td>Terminal outcome assertions</td>
+          <td>Migrate lifecycle tests to unified Operation endpoints and terminal outcomes, fixing executor races in StopByID tests.</td>
+          <td><code>4efd51ee</code>, <code>13093ab9</code>, <code>66df35bc</code></td>
+      </tr>
+      <tr>
+          <td>Profiling API validation</td>
+          <td>Add real API workflows for arguments, quotas, Node failures, listing, and stopped states.</td>
+          <td><code>a16bc466</code>, <code>4f6f1f53</code>, <code>81c9021e</code>, <code>56e9dd63</code>, <code>9486cf56</code></td>
+      </tr>
+      <tr>
+          <td>Profiling lifecycle E2E</td>
+          <td>Cover lifecycle, concurrency, restart recovery, and language/mode combinations, with separate load and soak entry points.</td>
+          <td><code>a16bc466</code>, <code>81ad26f4</code></td>
+      </tr>
+      <tr>
+          <td>Profiling status assertions</td>
+          <td>Validate real status responses, stabilize continuous collection completion checks, and derive wait budgets from controller limits.</td>
+          <td><code>78432dd2</code>, <code>bcc5c6a4</code>, <code>8e96d9fc</code>, <code>2a9594b9</code>, <code>036eec53</code></td>
+      </tr>
+      <tr>
+          <td>Profile label queries</td>
+          <td>Isolate sample-label, namespace, scope, and duplicate-matcher regressions so control storage does not interfere across cases.</td>
+          <td><code>a352994a</code>, <code>474920b1</code>, <code>693eb514</code></td>
+      </tr>
+      <tr>
+          <td>Empty LabelNames protobuf</td>
+          <td>Check status, content type, and the complete label set including scope through the real Apiserver route.</td>
+          <td><code>48fe0c0a</code>, <code>3042734d</code></td>
+      </tr>
+      <tr>
+          <td>CPU range collection</td>
+          <td>Verify samples for selected host CPU ranges and online CPU validation on the target node.</td>
+          <td><code>3891af01</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="native-and-language-specific-sampling">Native and language-specific sampling</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Native symbol integration</td>
+          <td>Use compiler-generated C++ template and Rust v0 symbols to verify demangled folded stacks.</td>
+          <td><code>f169a7d3</code>, <code>dab18a60</code></td>
+      </tr>
+      <tr>
+          <td>Native container filters</td>
+          <td>Cover container IDs, host PID/namespace conditions, and memory collection from a fresh CLI without a Node API.</td>
+          <td><code>35b22184</code>, <code>673ffd97</code></td>
+      </tr>
+      <tr>
+          <td>Physical memory byte accuracy</td>
+          <td>Check allocated bytes, final retained balances, sampling ratios, and repeated A/B swaps, with denser per-iteration workloads.</td>
+          <td><code>055890fe</code>, <code>d40226ff</code></td>
+      </tr>
+      <tr>
+          <td>Native frozen-ring regressions</td>
+          <td>Verify parity changes, synchronization and read ordering, and preservation of unread counts when synchronization fails.</td>
+          <td><code>707e99a5</code>, <code>251472b9</code></td>
+      </tr>
+      <tr>
+          <td>Deterministic native readers</td>
+          <td>Inject membarrier capabilities and verify available-only deadlines to reduce dependence on host scheduling timing.</td>
+          <td><code>9ddfb105</code></td>
+      </tr>
+      <tr>
+          <td>Native physical usage isolation</td>
+          <td>Run related cases exclusively with isolated workloads and coordinated stops to prevent interference from host-wide events.</td>
+          <td><code>c64607a2</code>, <code>689a6fc0</code>, <code>75409747</code></td>
+      </tr>
+      <tr>
+          <td>Native PID prerequisites</td>
+          <td>Require real host PID identities and skip explicitly when containers lack required capabilities.</td>
+          <td><code>e400a204</code>, <code>c6665fba</code></td>
+      </tr>
+      <tr>
+          <td>Mmap stack compatibility</td>
+          <td>Retain exact byte assertions while allowing shallow user stacks that end at libc mmap on older distributions.</td>
+          <td><code>413fa63f</code>, <code>5f6b9cb9</code></td>
+      </tr>
+      <tr>
+          <td>Python exception paths</td>
+          <td>Cover incompatible targets, command failures, empty or oversized output, timeouts, graceful stops, and final samples.</td>
+          <td><code>b023e971</code>, <code>7aab3d53</code></td>
+      </tr>
+      <tr>
+          <td>Python runtime prerequisites</td>
+          <td>Probe py-spy compatibility with the actual target and explicitly skip unsupported runtimes.</td>
+          <td><code>3ddc6c48</code>, <code>7aab3d53</code></td>
+      </tr>
+      <tr>
+          <td>Python finalization regressions</td>
+          <td>Verify that memfd samples remain readable and publishable when startup races stopping.</td>
+          <td><code>4ab587e1</code>, <code>c45e6abd</code></td>
+      </tr>
+      <tr>
+          <td>Java target readiness</td>
+          <td>Wait for test processes and helpers before reading cmdline or starting collection to avoid empty data on cold starts.</td>
+          <td><code>bf0f234d</code>, <code>bda00687</code>, <code>ef908523</code></td>
+      </tr>
+      <tr>
+          <td>Multiple Java entry points</td>
+          <td>Add a third target using <code>--add-modules</code> and <code>--class-path</code>, checking that entry labels do not use option values.</td>
+          <td><code>ef908523</code></td>
+      </tr>
+      <tr>
+          <td>Java memory modes</td>
+          <td>Cover outside-TLAB allocations, periodic output, and final windows, selecting the JVM library actually mapped by the target.</td>
+          <td><code>e8f6c1e4</code>, <code>5ff6adbf</code></td>
+      </tr>
+      <tr>
+          <td>Profiler hardware PMU</td>
+          <td>Skip hardware-dependent tests when unavailable instead of treating environment limits as functional failures.</td>
+          <td><code>30528108</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="flame-graphs-and-output">Flame graphs and output</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Flame graph proportions</td>
+          <td>Verify absolute widths and percentages using stacks with parent self samples.</td>
+          <td><code>0383eff9</code></td>
+      </tr>
+      <tr>
+          <td>Flame graph grouping</td>
+          <td>Verify CPU, IRQ, and Dload groups and weights using current bracketed labels and protobuf JSON indices.</td>
+          <td><code>fe2bfdf9</code></td>
+      </tr>
+      <tr>
+          <td>Output and terminal replay</td>
+          <td>Cover multiple formats, atomic saving, preservation of existing files on conversion failure, replay, and terminal restoration.</td>
+          <td><code>9ea971c4</code>, <code>26d054e1</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="runtime-memory-snapshots-1">Runtime memory snapshots</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Live Go/Java/Python snapshots</td>
+          <td>Use real child processes to verify runtime detection and heap or object statistics with bounded startup and cleanup.</td>
+          <td><code>5da3ac28</code></td>
+      </tr>
+      <tr>
+          <td>Go reader readiness</td>
+          <td>Wait for runtime initialization before reading process memory to avoid invalid addresses before exec mappings are ready.</td>
+          <td><code>a9011d0e</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot process PIDs</td>
+          <td>Avoid collisions between fixed test PIDs and real host processes, testing missing-process boundaries instead.</td>
+          <td><code>fb37ffa2</code></td>
+      </tr>
+      <tr>
+          <td>Go snapshots in real containers</td>
+          <td>Verify thresholds, persistence, and container metadata in actual Kubernetes cgroups.</td>
+          <td><code>b1b66a6e</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot integration and recovery</td>
+          <td>Cover configuration, suppression, cooldowns, process exit, queue contention, storage failures, and daemon recovery.</td>
+          <td><code>63215c42</code>, <code>3f5ce433</code>, <code>7ccd23d4</code>, <code>60499584</code>, <code>cae9a7ef</code>, <code>ae50f275</code></td>
+      </tr>
+      <tr>
+          <td>Shared snapshot collection slots</td>
+          <td>Verify contention between threshold and memory spike captures in both directions, retaining real metrics and strict log checks.</td>
+          <td><code>63215c42</code></td>
+      </tr>
+      <tr>
+          <td>Live CPython census</td>
+          <td>Validate object statistics, completeness, Top-K, and runtime ownership against real interpreters.</td>
+          <td><code>b9884460</code>, <code>61704059</code></td>
+      </tr>
+      <tr>
+          <td>Mapped path regressions</td>
+          <td>Use real Go PIE, HotSpot, and CPython processes to verify whitespace, carriage returns, and additional mappings.</td>
+          <td><code>b51a2d68</code>, <code>b714d26a</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot test isolation</td>
+          <td>Bound fixture lifetimes, isolate unrelated collectors, shorten waits, and parallelize independent scenarios.</td>
+          <td><code>707ec7da</code>, <code>337ef449</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot Pod resources</td>
+          <td>Set explicit Pod memory limits, preserve high limits across systemd reloads, and shorten termination waits.</td>
+          <td><code>483e33e3</code>, <code>cc7f8e9e</code>, <code>3b9953bb</code></td>
+      </tr>
+      <tr>
+          <td>Memory notification recovery regressions</td>
+          <td>Avoid truncating rewritten notification fixtures so transient unavailability does not overwrite unread threshold notifications.</td>
+          <td><code>73ed1797</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="storage-consistency-and-queries">Storage consistency and queries</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Storage startup configuration</td>
+          <td>Cover eight credential combinations, disable actual backend connections in the fully configured case, and verify accepted and rejected startup.</td>
+          <td><code>5d0a6493</code>, <code>973b0cb3</code></td>
+      </tr>
+      <tr>
+          <td>Local file rotation</td>
+          <td>Use real Dropwatch events to check file sizes, backup counts, eviction, and JSON integrity.</td>
+          <td><code>5d0a6493</code></td>
+      </tr>
+      <tr>
+          <td>Cross-storage consistency</td>
+          <td>Compare event data, filters, and query contracts across Elasticsearch and compatible search backends.</td>
+          <td><code>e47f3844</code></td>
+      </tr>
+      <tr>
+          <td>Incomplete search regressions</td>
+          <td>Restore timeout, failed-shard, and incomplete-result rejection tests for the streaming backend API.</td>
+          <td><code>5f393e02</code></td>
+      </tr>
+      <tr>
+          <td>Storage case isolation</td>
+          <td>Choose fixture budgets using free-space watermarks, isolate configurations and resources, and assert actual daemon exit.</td>
+          <td><code>792844bf</code>, <code>17324fe4</code>, <code>6b3ec1e6</code>, <code>7576376e</code>, <code>27164110</code>, <code>41855758</code>, <code>30ec0466</code>, <code>d611b4b5</code>, <code>231871ed</code>, <code>9f2f6b2a</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="system-metrics-and-automatic-tracing">System metrics and automatic tracing</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Live Sockstat endpoint</td>
+          <td>Verify normal, zero, overflowing, and missing inputs, calculating expectations from host page size and rejecting approximate matches.</td>
+          <td><code>9f65d927</code></td>
+      </tr>
+      <tr>
+          <td>Host memory metrics</td>
+          <td>Verify memory metric updates under real workloads.</td>
+          <td><code>fe0407a0</code></td>
+      </tr>
+      <tr>
+          <td>Container memory metrics</td>
+          <td>Add container memory collection and scope tests using shared memory fixtures.</td>
+          <td><code>8a627bdc</code></td>
+      </tr>
+      <tr>
+          <td>CPU reference workloads</td>
+          <td>Add stress-ng scenarios and shared reference collectors, consolidating workload and validation tools.</td>
+          <td><code>514ea0a8</code>, <code>a8c3720b</code>, <code>ee00e06f</code></td>
+      </tr>
+      <tr>
+          <td>CPU utilization E2E</td>
+          <td>Verify host and container CPU utilization.</td>
+          <td><code>773cf8a6</code></td>
+      </tr>
+      <tr>
+          <td>CPU scheduling statistics E2E</td>
+          <td>Verify container scheduling statistics, CPU contention, and related counters.</td>
+          <td><code>7526d7a4</code></td>
+      </tr>
+      <tr>
+          <td>Runqueue latency E2E</td>
+          <td>Cover CPU runqueue wait metrics.</td>
+          <td><code>7c7fc494</code></td>
+      </tr>
+      <tr>
+          <td>CPUIdle automatic tracing E2E</td>
+          <td>Provide real CPU load, coordinate sample timing, and verify spike triggers.</td>
+          <td><code>b6c4a586</code>, <code>0e8e1f78</code>, <code>ee7e1388</code>, <code>ddaf8fbd</code></td>
+      </tr>
+      <tr>
+          <td>Dload automatic tracing E2E</td>
+          <td>Cover uninterruptible-load triggers, blocked-task text, and snapshot lifecycles.</td>
+          <td><code>e1575aee</code>, <code>f7f6b181</code></td>
+      </tr>
+      <tr>
+          <td>Dload flame graph E2E</td>
+          <td>Compare captured stacks with saved flame graphs, waiting for events to reach Elasticsearch before assertions.</td>
+          <td><code>6802c9e3</code>, <code>48b204e7</code></td>
+      </tr>
+      <tr>
+          <td>Dload cgroup v2 E2E</td>
+          <td>Verify joint publication of debug events and Profiles on the unified hierarchy and split tests by scenario.</td>
+          <td><code>b11f66a4</code>, <code>9c3e55f9</code></td>
+      </tr>
+      <tr>
+          <td>Softirq latency E2E</td>
+          <td>Verify system softirq latency metrics.</td>
+          <td><code>c8e4bdda</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame pipeline</td>
+          <td>Cover user-space attribution, runtime, internal and external ratios, container replacement, and live CSV checks in integration tests.</td>
+          <td><code>d2cc2f2f</code>, <code>41ed8ed0</code>, <code>211de568</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame metric contract</td>
+          <td>Verify public contention Gauges, no-data states, and joint tracer and metric disablement.</td>
+          <td><code>1b6e852f</code>, <code>6e829fb6</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="io-and-device-health-1">I/O and device health</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>I/O kernel qualification</td>
+          <td>Integrate functional, fault, compatibility, lifecycle, and pressure scenarios for block latency, request size, blk-throttle, IOCOST, and device health.</td>
+          <td><code>0be32826</code></td>
+      </tr>
+      <tr>
+          <td>Public I/O contracts</td>
+          <td>Add validation of public metric names, labels, units, events, and API output.</td>
+          <td><code>b500357f</code></td>
+      </tr>
+      <tr>
+          <td>Go I/O collection contracts</td>
+          <td>Cover user-space interval accounting, lifecycles, Map reads, and aggregation boundaries.</td>
+          <td><code>d7fd314e</code></td>
+      </tr>
+      <tr>
+          <td>Filesystem I/O regressions</td>
+          <td>Add checks for file paths, read/write direction, devices, Direct I/O, and capture output.</td>
+          <td><code>4c56708d</code></td>
+      </tr>
+      <tr>
+          <td>XFS collection and export</td>
+          <td>Cover device parsing, log space, counts, initialization, later scrapes, and metric stability.</td>
+          <td><code>fc37ddef</code>, <code>7c1ca73b</code></td>
+      </tr>
+      <tr>
+          <td>I/O readiness coordination</td>
+          <td>Start workloads after probes and event readers are ready; place fixtures on the captured device and build files elsewhere.</td>
+          <td><code>e8d2b10c</code>, <code>452c08a1</code></td>
+      </tr>
+      <tr>
+          <td>Private I/O device isolation</td>
+          <td>Use private filesystem devices for file probes so unrelated host I/O cannot fill source capacity or affect exact counts.</td>
+          <td><code>18338d5e</code>, <code>e5f7e09a</code></td>
+      </tr>
+      <tr>
+          <td>I/O container attribution</td>
+          <td>Verify I/O and wait attribution by container ID, allow single-container warmup, and check IOCOST reads and writes separately.</td>
+          <td><code>45fe8830</code>, <code>db5ca212</code>, <code>95664bdf</code>, <code>d979d392</code></td>
+      </tr>
+      <tr>
+          <td>MD and NVMe tests</td>
+          <td>Initialize evidence helpers early, wait for slow udev rules after MD changes, and report evidence cooldown tests separately.</td>
+          <td><code>7084e9cc</code>, <code>63768d3d</code>, <code>42ad4024</code></td>
+      </tr>
+      <tr>
+          <td>Missing scratch disks</td>
+          <td>Explicitly skip relevant I/O tests without the default scratch disk and isolate continuous profiling from unrelated IOCOST collection.</td>
+          <td><code>b6afb118</code>, <code>afb82be9</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="network-events-and-packets">Network events and packets</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Dropwatch device filters</td>
+          <td>Use two veth ingress paths to verify default, allow-list, and deny-list behavior.</td>
+          <td><code>9b09ed3f</code></td>
+      </tr>
+      <tr>
+          <td>Dropwatch resource budgets</td>
+          <td>Verify rate limits and CPU, heap, and goroutine budgets in a private netns.</td>
+          <td><code>fd12548b</code></td>
+      </tr>
+      <tr>
+          <td>IPv4 Options drops</td>
+          <td>Exercise EOL, NOP, maximum IHL, and TCP/UDP fields through real netfilter drops.</td>
+          <td><code>11141b59</code></td>
+      </tr>
+      <tr>
+          <td>ICMPv6 drops</td>
+          <td>Share packet generators and verify Echo fields, capture results, and sender exit status on loopback.</td>
+          <td><code>56cb4a44</code>, <code>11141b59</code></td>
+      </tr>
+      <tr>
+          <td>Hardware drop integration</td>
+          <td>Add hardware drop and devlink validation.</td>
+          <td><code>cd005c83</code></td>
+      </tr>
+      <tr>
+          <td>TCP retransmission lifecycle</td>
+          <td>Trigger retransmissions in isolated namespaces, verifying bamai launches tcpshark, Toolstream persistence, and shutdown cleanup.</td>
+          <td><code>449cbb17</code></td>
+      </tr>
+      <tr>
+          <td>Stable TCP fixtures</td>
+          <td>Wait for listeners and xtables locks, sustain drop traffic, and align traffic generation with tracer lifecycles.</td>
+          <td><code>b7dc62cf</code>, <code>2eb9bad2</code>, <code>a5bbd68b</code>, <code>85286fa3</code>, <code>064bdaf5</code></td>
+      </tr>
+      <tr>
+          <td>TCP cancellation diagnostics</td>
+          <td>Enable receiver debug logs to coordinate cancellation and final output delivery through session lifecycle messages.</td>
+          <td><code>3de3fb39</code></td>
+      </tr>
+      <tr>
+          <td>Netdev state events</td>
+          <td>Cover interface changes with isolation and exact assertions on actual transitions.</td>
+          <td><code>ffd54980</code>, <code>5fd381f6</code></td>
+      </tr>
+      <tr>
+          <td>LACP events</td>
+          <td>Add Shell integration coverage for LACP state loss.</td>
+          <td><code>fcd97a93</code></td>
+      </tr>
+      <tr>
+          <td>Qdisc kernel statistics</td>
+          <td>Cover netdev_qdisc kernel statistic collection.</td>
+          <td><code>cf2d3437</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="resource-cleanup-and-deployment">Resource cleanup and deployment</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>SIGTERM BPF cleanup</td>
+          <td>Check BPF resource reclamation after daemon exit and ensure the case actually loads a BPF module.</td>
+          <td><code>0d1e8b10</code>, <code>2b2ea0b9</code>, <code>5de5c8d5</code></td>
+      </tr>
+      <tr>
+          <td>Namespace failure boundaries</td>
+          <td>Verify restore errors, worker retirement, container detection failures, timed-out helpers, and pipe draining.</td>
+          <td><code>e4441077</code>, <code>a000b669</code>, <code>c72b50bb</code></td>
+      </tr>
+      <tr>
+          <td>Bounded command-line reads</td>
+          <td>Use an open FIFO to verify reads neither wait for EOF nor consume bytes beyond the displayed prefix, with subprocess timeouts.</td>
+          <td><code>df813dcd</code></td>
+      </tr>
+      <tr>
+          <td>Legacy blacklist regressions</td>
+          <td>Cover legacy defaults and four historical names through loading, updates, persistence, and preservation of caller-owned slices.</td>
+          <td><code>a0b8b51e</code></td>
+      </tr>
+      <tr>
+          <td>ServiceAccount integration</td>
+          <td>Verify kubelet Token authentication, CA trust, and synchronization in QEMU, and render both Helm permission sets.</td>
+          <td><code>aabe0ee0</code>, <code>ab3ed53b</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="mcp-and-grafana">MCP and Grafana</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>MCP contract tests</td>
+          <td>Split tests by tool and service contract, covering query budgets, pagination, generic JSON, metadata boundaries, and error privacy.</td>
+          <td><code>2a0da637</code>, <code>6b5d14a4</code>, <code>d6dbac2d</code></td>
+      </tr>
+      <tr>
+          <td>MCP Compose smoke tests</td>
+          <td>Trigger CPUIdle automatic tracing with reproducible workloads, saving requests, responses, and logs for all seven tool categories.</td>
+          <td><code>9f1e8b9b</code></td>
+      </tr>
+      <tr>
+          <td>Grafana browser tests</td>
+          <td>Cover MCP query replay, native dashboards, filters, and refresh, improving waits and failure diagnostics.</td>
+          <td><code>0007d08e</code>, <code>db67f420</code>, <code>ed3a2bc8</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="test-reliability-and-environment-compatibility">Test reliability and environment compatibility</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Coverage</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Shared CLI test races</td>
+          <td>Serialize Dropwatch CLI tests that modify the global HelpFlag while retaining parallelism elsewhere.</td>
+          <td><code>60fce40b</code></td>
+      </tr>
+      <tr>
+          <td>Flaky test adjustments</td>
+          <td>Remove the UDS replacement test that depends on inode reuse timing, retaining other socket lifecycle checks.</td>
+          <td><code>ae0badc0</code></td>
+      </tr>
+      <tr>
+          <td>Coverage and timestamp portability</td>
+          <td>Provide a writable coverage directory for chrooted Dload subprocesses and use portable millisecond timestamps.</td>
+          <td><code>4b209485</code>, <code>f89501eb</code></td>
+      </tr>
+      <tr>
+          <td>Test signal handling</td>
+          <td>Restore signals before launching namespace workers and wait for complete teardown of timed-out PID namespaces to avoid leftover processes.</td>
+          <td><code>5f9d2f55</code>, <code>56f395fa</code>, <code>6a932fe1</code>, <code>811a406d</code></td>
+      </tr>
+      <tr>
+          <td>Test exit and log handling</td>
+          <td>Propagate teardown, log-check, and cleanup failures, standardize daemon warning checks, and prevent later commands from hiding failures.</td>
+          <td><code>5c3abe38</code>, <code>a8b9072e</code>, <code>71ddace1</code>, <code>c2153d78</code>, <code>75039dce</code>, <code>96e95db4</code></td>
+      </tr>
+      <tr>
+          <td>Metric assertion SIGPIPE</td>
+          <td>Avoid SIGPIPE from early metric pipeline exits and distinguish assertion failures from collector process errors.</td>
+          <td><code>f98378fe</code></td>
+      </tr>
+      <tr>
+          <td>Explicit test prerequisites</td>
+          <td>Check executables, writable paths, occupied ports, privileges, and capabilities, retaining specific skip reasons for missing prerequisites.</td>
+          <td><code>0e65a2f0</code>, <code>b37a8c5b</code>, <code>7665b63a</code>, <code>c1c99d71</code>, <code>f22c7ae5</code></td>
+      </tr>
+      <tr>
+          <td>Focused health metrics</td>
+          <td>Limit health and basic metric cases to their own contracts instead of including unrelated module output.</td>
+          <td><code>bb19c1c5</code></td>
+      </tr>
+      <tr>
+          <td>Test environment compatibility</td>
+          <td>Standardize locale, isolate proxies, and support fractional waits, Python 3.6, older curl, and jq 1.6.</td>
+          <td><code>e70b6b8f</code>, <code>694c3e24</code>, <code>91384fb8</code>, <code>0bbe8dcd</code>, <code>91c6e53f</code>, <code>460f9612</code>, <code>79953217</code>, <code>b4cd8f58</code>, <code>ade05d18</code></td>
+      </tr>
+      <tr>
+          <td>Test resource limits</td>
+          <td>Remove BPF memlock limits, adjust distribution-specific heap, storage, and workload budgets, and skip Pod memory tests under DiskPressure.</td>
+          <td><code>9ef9784e</code>, <code>28f9d042</code>, <code>eea44535</code></td>
+      </tr>
+      <tr>
+          <td>Readable test logs</td>
+          <td>Add timestamps and highlighted failures, retaining folded artifacts, Pod states, and complete cleanup diagnostics in reports.</td>
+          <td><code>f6d44c7a</code>, <code>12e0d154</code>, <code>db9fc14d</code>, <code>09f5286d</code>, <code>77e8704f</code>, <code>5b82f0a5</code>, <code>d0aaf15b</code>, <code>7d799ed5</code></td>
+      </tr>
+      <tr>
+          <td>Shorter test waits</td>
+          <td>Finish when expected events or lifecycle states are reached, stop CPU fixtures when collection completes, and shorten idle Pod termination.</td>
+          <td><code>a28c56f7</code>, <code>4b5ee4c9</code>, <code>17e760c2</code>, <code>1e1e4c90</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="5-architectural-refactoring-and-performance-optimization">5. Architectural Refactoring and Performance Optimization</h3>
+<h4 id="http-node-api-and-configuration">HTTP, Node API, and configuration</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>HTTP Server responsibilities</td>
+          <td>Expose concrete server types, use standard HTTP methods and Gin adapters, and separate construction, routing, and runtime lifecycle.</td>
+          <td><code>75280cd4</code>, <code>228a093e</code>, <code>051fa858</code>, <code>673fefb8</code>, <code>ebb70021</code></td>
+      </tr>
+      <tr>
+          <td>HTTP Server lifecycle</td>
+          <td>Replace the old Run/Option pattern with Start, Done, Wait, and Shutdown, clarifying readiness endpoint responsibilities.</td>
+          <td><code>ff18b648</code>, <code>13ef5d77</code></td>
+      </tr>
+      <tr>
+          <td>HTTP and authentication layering</td>
+          <td>Name server packages by HTTP responsibility, decouple authentication from Gin under httpserver, and use Token authentication within Node.</td>
+          <td><code>3f163216</code>, <code>db131aff</code>, <code>4426a41e</code>, <code>6c300bea</code></td>
+      </tr>
+      <tr>
+          <td>Generated error mappings</td>
+          <td>Derive HTTP status from API error codes and generated mappings instead of duplicating handwritten conversions.</td>
+          <td><code>5b803c50</code>, <code>4b6d601a</code></td>
+      </tr>
+      <tr>
+          <td>Kubelet synchronization modes</td>
+          <td>Organize kubelet authentication and synchronization configuration by mode to reduce coupling between access methods.</td>
+          <td><code>36f1f462</code></td>
+      </tr>
+      <tr>
+          <td>Node API layering</td>
+          <td>Use concrete services in handlers, unify Operation start dispatch and error handling, and centralize client routing and response parsing.</td>
+          <td><code>acdbfeae</code>, <code>fc087a02</code>, <code>ba3489c8</code>, <code>3537c436</code>, <code>7226f366</code>, <code>0302ff7d</code>, <code>e93a8118</code>, <code>7d25e831</code></td>
+      </tr>
+      <tr>
+          <td>Configuration defaults</td>
+          <td>Centralize component defaults and constructor dependencies, keeping validation at external boundaries to reduce redundant internal checks.</td>
+          <td><code>c0219efd</code>, <code>710a8e9d</code>, <code>871c39ea</code></td>
+      </tr>
+      <tr>
+          <td>Static Pod enums</td>
+          <td>Use static QoS lookup tables instead of repeatedly constructing mappings.</td>
+          <td><code>0c4b19d1</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="jobs-and-operations">Jobs and Operations</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Job runtime</td>
+          <td>Centralize lifecycle logic in runtime and separate supervisor control, polling, recovery, and state persistence.</td>
+          <td><code>99cd5f5b</code>, <code>9e2f6a9f</code>, <code>182f2226</code>, <code>02b00ecd</code>, <code>205b8c44</code>, <code>1f74529e</code>, <code>5ae4dd50</code></td>
+      </tr>
+      <tr>
+          <td>Job identity and state</td>
+          <td>Use UUID request IDs, remove redundant lifecycle timestamps, and express completion, failure, and stopping through shared terminal outcomes.</td>
+          <td><code>7d03ecd4</code>, <code>a0917ef9</code>, <code>682d386b</code></td>
+      </tr>
+      <tr>
+          <td>Job queries and storage</td>
+          <td>Unify persistence and deletion queries, use one-item lookahead for list pagination, and clarify durable read semantics.</td>
+          <td><code>211d749c</code>, <code>1b270fc9</code>, <code>1a9fde2c</code>, <code>838d79f6</code>, <code>7cddbdcb</code>, <code>04cadecf</code>, <code>fc762a71</code></td>
+      </tr>
+      <tr>
+          <td>Operation lookup</td>
+          <td>Resolve Node execution by request ID and remove duplicate lifecycle wrappers specific to profiling or tracing.</td>
+          <td><code>d9492db5</code>, <code>e83408d3</code>, <code>2ea56ee7</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="observation-metadata-transport-and-storage">Observation metadata, transport, and storage</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Observation metadata</td>
+          <td>Unify shared metadata, scope, and time definitions for events, automatic tracing, and Profiles.</td>
+          <td><code>b5c5591c</code>, <code>f79c57af</code></td>
+      </tr>
+      <tr>
+          <td>Timestamp types</td>
+          <td>Add a fixed-nanosecond UTC JSON type and standardize timestamps across event delivery, text output, and storage queries.</td>
+          <td><code>20ed317f</code>, <code>e71131aa</code></td>
+      </tr>
+      <tr>
+          <td>Toolstream business data and routing</td>
+          <td>Separate service routing from tool identity and unify result windows and event types.</td>
+          <td><code>3cd57912</code>, <code>be496145</code>, <code>dea4652d</code></td>
+      </tr>
+      <tr>
+          <td>Document storage responsibilities</td>
+          <td>Separate tracing and profiling documents and stores, with shared result storage and configuration-based construction.</td>
+          <td><code>b02d17a4</code>, <code>a2a07a3f</code>, <code>d8e7e3a7</code></td>
+      </tr>
+      <tr>
+          <td>Document writer responsibilities</td>
+          <td>Assign metadata construction, host identity detection, writer naming, and lifecycle ownership to their responsible layers.</td>
+          <td><code>9fcc1ae6</code>, <code>96c63379</code>, <code>eb58e14f</code>, <code>c15e0a1a</code>, <code>ac8c693b</code>, <code>6400afea</code>, <code>3ac530c2</code></td>
+      </tr>
+      <tr>
+          <td>Bounded query batches</td>
+          <td>Consume bounded storage queries in batches instead of retaining all documents without bounds in a single result.</td>
+          <td><code>8444e398</code></td>
+      </tr>
+      <tr>
+          <td>Optional identifier generation</td>
+          <td>Centralize optional random identifiers instead of repeating empty-value and default handling across modules.</td>
+          <td><code>a956d7c7</code></td>
+      </tr>
+      <tr>
+          <td>Storage comparison logs</td>
+          <td>Log tracing document saves to support comparisons of persisted results across backends.</td>
+          <td><code>3f551642</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="profiling-collection-pipeline">Profiling collection pipeline</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>External tool directory</td>
+          <td>Use a single profiling tool directory to reduce differences in standalone tool discovery and deployment configuration.</td>
+          <td><code>4d511e70</code></td>
+      </tr>
+      <tr>
+          <td>Profiling publication workflow</td>
+          <td>Unify collection output and committed storage, simplifying publication, staging, and dashboard URL formatting.</td>
+          <td><code>0df35f96</code>, <code>a1ef4d46</code>, <code>fde726d6</code></td>
+      </tr>
+      <tr>
+          <td>Profiling types</td>
+          <td>Share modes, Profile types, and capability specifications, removing obsolete model metadata.</td>
+          <td><code>5b343468</code>, <code>c79746c5</code></td>
+      </tr>
+      <tr>
+          <td>Shared profiling pipeline</td>
+          <td>Separate language providers from aggregation, output, and publication, injecting aggregators and formatters through explicit configuration.</td>
+          <td><code>f2b820dc</code>, <code>e813c528</code>, <code>b707b20f</code>, <code>7e644634</code>, <code>7ad1e6bc</code></td>
+      </tr>
+      <tr>
+          <td>Aggregation and finalization</td>
+          <td>Unify sample aggregation and collection lifecycles, let the pipeline manage windows, and process final batches after cancellation.</td>
+          <td><code>a67a8c8a</code></td>
+      </tr>
+      <tr>
+          <td>Output resource ownership</td>
+          <td>Centralize destinations and resources in formatters, unify construction and file ownership, and rename raw text format to collapsed.</td>
+          <td><code>8bbea3de</code>, <code>94b37497</code>, <code>5f4d9750</code></td>
+      </tr>
+      <tr>
+          <td>Java collection responsibilities</td>
+          <td>Move the async-profiler protocol into the Java runtime and explicitly manage commands, sample windows, and finalization.</td>
+          <td><code>cfa74279</code>, <code>12cf6cf9</code>, <code>ee5270e3</code>, <code>2b165e6a</code></td>
+      </tr>
+      <tr>
+          <td>Native sample delivery</td>
+          <td>Unify native event delivery, readiness, and stop finalization, removing obsolete sampling state.</td>
+          <td><code>8d615e70</code>, <code>8212e72b</code></td>
+      </tr>
+      <tr>
+          <td>Process discovery layering</td>
+          <td>Separate profiler process discovery from procfs and reuse shared process capabilities for container membership and language detection.</td>
+          <td><code>5844c962</code>, <code>ada97408</code>, <code>3e178a79</code></td>
+      </tr>
+      <tr>
+          <td>PMU argument names</td>
+          <td>Rename the profiler hardware PMU argument and update command configuration and callers.</td>
+          <td><code>c61bb784</code></td>
+      </tr>
+      <tr>
+          <td>CPU list parsing</td>
+          <td>Share CPU list parsing and distinguish host CPU counts from cpuset file semantics.</td>
+          <td><code>20af2cf9</code>, <code>0c60fff2</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="symbol-resolution-and-result-output">Symbol resolution and result output</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Symbolized stack reuse</td>
+          <td>Retain symbolized frames and intern stacks to avoid redundant conversions; cache Off-CPU resolution by PID and stack ID within batches.</td>
+          <td><code>2d397945</code>, <code>e4af92fe</code>, <code>8197d271</code>, <code>fb07c40f</code>, <code>8c9c1cfa</code></td>
+      </tr>
+      <tr>
+          <td>Stack reader contract</td>
+          <td>Share BPF stack reading and missing-stack error definitions while retaining retries and frame domain identity.</td>
+          <td><code>59597adf</code>, <code>6d6a5fb1</code></td>
+      </tr>
+      <tr>
+          <td>ELF/Go symbol readers</td>
+          <td>Share bounded readers, stream symbol indices, grow capacity with discovered functions, and preserve alias ordering at equal addresses.</td>
+          <td><code>7d043918</code>, <code>9495326f</code></td>
+      </tr>
+      <tr>
+          <td>Kernel symbol capabilities</td>
+          <td>Separate text-address, function-range, and data-address lookup, reuse text caches, and support recovery after initialization failures.</td>
+          <td><code>916dcb5b</code></td>
+      </tr>
+      <tr>
+          <td>Speedscope construction</td>
+          <td>Build output once per label group, preallocate and cache frame mappings, and reduce repeated copying and negative-sample processing.</td>
+          <td><code>6a1eeff2</code>, <code>958c6171</code>, <code>5e9f36af</code></td>
+      </tr>
+      <tr>
+          <td>Shared terminal display</td>
+          <td>Move flame graph code into profiling, decouple perf stack reads from display, and reuse preparation, saving, and replay.</td>
+          <td><code>fedc69c4</code>, <code>47342acf</code>, <code>31936ada</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="runtime-memory-snapshots-2">Runtime memory snapshots</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Memory snapshot responsibilities</td>
+          <td>Separate trigger policy, process capture, and persistence, unifying provider contexts and process-instance contracts.</td>
+          <td><code>6014c6bf</code>, <code>36175d6e</code>, <code>63154264</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot provider separation</td>
+          <td>Separate Java heap discovery from sampling, Python GC traversal from decoding, and Go reading stages.</td>
+          <td><code>41548a72</code>, <code>56a5b358</code>, <code>da881f44</code></td>
+      </tr>
+      <tr>
+          <td>Snapshot resource reuse</td>
+          <td>Reuse HotSpot sampling buffers and clarify entry limits, omitted data, and structured logging.</td>
+          <td><code>c2d6a23f</code>, <code>01651d86</code>, <code>4b189c60</code>, <code>5b28900d</code></td>
+      </tr>
+      <tr>
+          <td>Memory pressure notifications</td>
+          <td>Share cgroup memory notifications and container lifecycle events, place threshold collection under autotracing, and save results directly.</td>
+          <td><code>4e022cc4</code>, <code>d9c329ea</code>, <code>e9393409</code>, <code>b6bac7a5</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="io-and-network-collection">I/O and network collection</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Block collector responsibilities</td>
+          <td>Name device health, block latency, IOCOST, and disk statistics collectors <code>blk_device_health</code>, <code>blk_iotrace</code>, <code>blk_iocost</code>, and <code>blk_iostat</code>, respectively.</td>
+          <td><code>49ab2b51</code>, <code>fb99f2c2</code></td>
+      </tr>
+      <tr>
+          <td>Cumulative disk metrics</td>
+          <td>Export kernel cumulative Counters through blk_iostat without advancing shared diagnostic baselines on scrapes; derive queue length from weighted I/O time.</td>
+          <td><code>df5ce899</code></td>
+      </tr>
+      <tr>
+          <td>I/O field read optimization</td>
+          <td>Avoid repeated file metadata processing during capture and batch adjacent field reads while retaining hot-path helper counts.</td>
+          <td><code>cefa10c8</code>, <code>f1df78e9</code></td>
+      </tr>
+      <tr>
+          <td>Shared I/O wait accounting</td>
+          <td>Share fixed-width ABIs, per-CPU deltas, and container label aggregation between blk-throttle and IOCOST, computing raw deltas before merging.</td>
+          <td><code>a165a091</code>, <code>53f39923</code></td>
+      </tr>
+      <tr>
+          <td>TCP correlation encapsulation</td>
+          <td>Let tcpshark own stream consumption and matching state, delegate correlation from the event layer, and define exclusive outcomes, namespace matches, and warmup classification.</td>
+          <td><code>0f741720</code>, <code>515a9c35</code>, <code>1fa00080</code>, <code>da0ece25</code>, <code>0a046968</code>, <code>e4310d26</code>, <code>ee07b50d</code>, <code>eb6239cc</code>, <code>d5fca259</code></td>
+      </tr>
+      <tr>
+          <td>Shared Dropwatch resources</td>
+          <td>Reuse tracing resources, load arguments, status, and software/hardware reason decoding across standalone commands and embedded collection.</td>
+          <td><code>a10b4f13</code>, <code>a3dead5c</code>, <code>5cf83394</code></td>
+      </tr>
+      <tr>
+          <td>Grafana disk integration</td>
+          <td>Move disk I/O panels into host metrics, sharing region and host filters and aligning multi-host samples and detail windows.</td>
+          <td><code>ac3bece4</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="managed-execution-and-tracing">Managed execution and tracing</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Unified managed execution</td>
+          <td>Migrate Node, core, profiler, and hardware tools to shared process execution, removing duplicate wrappers and clarifying stdout, stderr, and memfd ownership.</td>
+          <td><code>4cc096e5</code>, <code>553fb8c9</code>, <code>0bc1556d</code>, <code>76fa446b</code>, <code>a875ed91</code>, <code>6a72aea6</code>, <code>5c2b3f5f</code>, <code>bc0420ba</code>, <code>0baa6e0d</code>, <code>5b07598d</code>, <code>0d87ad8a</code>, <code>57dda6ae</code>, <code>f7d98266</code>, <code>8504386a</code>, <code>c6686257</code>, <code>d4272da7</code></td>
+      </tr>
+      <tr>
+          <td>Execution result classification</td>
+          <td>Separate lifecycle results from cleanup errors, retain independently bounded stdout/stderr diagnostic tails, and match process state with errors.Is.</td>
+          <td><code>e0286703</code>, <code>146c2cfe</code>, <code>fc7dac32</code>, <code>c84d4f13</code>, <code>03f6f987</code></td>
+      </tr>
+      <tr>
+          <td>Terminal tracing failures</td>
+          <td>Support <code>ErrTracingStopped</code> for unrecoverable collectors while retaining retries for ordinary read failures.</td>
+          <td><code>2b87fce5</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="bpf-and-scheduling-collection">BPF and scheduling collection</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>BPF nanosecond rate limiting</td>
+          <td>Add lockless per-CPU nanosecond windows, remove unused legacy events, and migrate scheduler tick reporting.</td>
+          <td><code>e745ef5a</code>, <code>341400b4</code></td>
+      </tr>
+      <tr>
+          <td>Shared BPF Perf reads</td>
+          <td>Unify record reading and default buffer sizes and share the output loss accounting ABI.</td>
+          <td><code>b802e7aa</code>, <code>0e420c91</code>, <code>33166d82</code></td>
+      </tr>
+      <tr>
+          <td>BPF raw Perf reader</td>
+          <td>Support variable-sized records and expose source CPU, loss, record size, and remaining ring bytes, with configurable watermarks and flushing.</td>
+          <td><code>3b62fc8b</code></td>
+      </tr>
+      <tr>
+          <td>BPF loading entry points</td>
+          <td>Load different object sources through <code>LoadWithOptions</code>, setting options and Map capacities before loading.</td>
+          <td><code>46e31df0</code></td>
+      </tr>
+      <tr>
+          <td>BTF loading optimization</td>
+          <td>Upgrade cilium/ebpf to v0.21.0 for lazy BTF decoding, adapting variable reads and missing-variable errors to reduce startup decoding work; the commit records CPU and allocation comparisons against a specific baseline.</td>
+          <td><code>9ff27c3c</code></td>
+      </tr>
+      <tr>
+          <td>Runqlat timestamp reuse</td>
+          <td>Reuse TID Map entries across runnable switches and delete empty entries when tasks block; add capacity per possible CPU to preserve the waiting-thread budget.</td>
+          <td><code>ddabb368</code></td>
+      </tr>
+      <tr>
+          <td>Runqlat group counter reuse</td>
+          <td>Reuse per-CPU counter pointers for same-group switches and look up incoming counters only across groups; the commit&rsquo;s benchmark reports approximately 12.29% lower cost per sched_switch.</td>
+          <td><code>29b16056</code></td>
+      </tr>
+      <tr>
+          <td>BPF Perf option errors</td>
+          <td>Export invalid perf event option errors so callers can reliably identify argument failures.</td>
+          <td><code>65c38e09</code></td>
+      </tr>
+      <tr>
+          <td>Shared Runqlat ABI</td>
+          <td>Use the same counter definitions in BPF and Go to reduce duplicate layouts and field drift.</td>
+          <td><code>d45006b6</code></td>
+      </tr>
+      <tr>
+          <td>Large SchedBlame structures</td>
+          <td>Use pointer receivers and arguments for target checks instead of copying expanded container metadata structures.</td>
+          <td><code>6540bd30</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="automatic-tracing-and-publication">Automatic tracing and publication</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Automatic tracing configuration</td>
+          <td>Organize configuration and validation by tracer, isolate TCP retransmission configuration, and standardize CPU collection tool configuration names.</td>
+          <td><code>c6f6efc6</code>, <code>f522423e</code>, <code>bf772966</code>, <code>75c785bd</code></td>
+      </tr>
+      <tr>
+          <td>Automatic tracing read optimization</td>
+          <td>Read only required aggregate CPU counters, reducing unnecessary per-CPU processing.</td>
+          <td><code>15c38f42</code></td>
+      </tr>
+      <tr>
+          <td>Dload publication layering</td>
+          <td>Separate event assembly, capture, and publication, call authoritative implementations directly, and unify publication errors and stack_scope labels.</td>
+          <td><code>a8cc92c4</code>, <code>5aeb620f</code>, <code>ba989a4b</code>, <code>2275114e</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="logging-and-code-organization">Logging and code organization</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Concise logging</td>
+          <td>Shorten caller module prefixes, standardize timestamps, and lower Toolstream connection lifecycle logs to debug.</td>
+          <td><code>333a4dfd</code>, <code>b338bcf0</code>, <code>25257a9e</code></td>
+      </tr>
+      <tr>
+          <td>Module path migration</td>
+          <td>Use <code>github.com/ccfos/huatuo</code> consistently and update internal imports and generated artifacts.</td>
+          <td><code>89b00992</code></td>
+      </tr>
+      <tr>
+          <td>Upstream integration</td>
+          <td>Merge upstream API, sampling pipeline, Toolstream deadline, and metric changes while retaining branch-specific test isolation and diagnostic conventions.</td>
+          <td><code>58afeada</code>, <code>2b37ecae</code>, <code>d7899003</code>, <code>bbeca42e</code></td>
+      </tr>
+      <tr>
+          <td>Naming and legacy cleanup</td>
+          <td>Standardize event domain, OOM, memory threshold, and Off-CPU reason names, removing old memray scaffolding and duplicate helpers.</td>
+          <td><code>d4272da7</code>, <code>9261a0ce</code>, <code>693b0303</code>, <code>37dad321</code>, <code>e6540f2d</code>, <code>c099d05c</code>, <code>9ada26f0</code>, <code>9d1d3315</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="6-build-ci-test-infrastructure-and-development-environments">6. Build, CI, Test Infrastructure, and Development Environments</h3>
+<h4 id="builds-generation-and-code-checks">Builds, generation, and code checks</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Unified build workflows</td>
+          <td>Consolidate build, generation, checks, and test entry points, separating test binary preparation from execution.</td>
+          <td><code>15126bde</code>, <code>cd4791b2</code></td>
+      </tr>
+      <tr>
+          <td>Batch binary builds</td>
+          <td>Build command binaries in one Go invocation and standardize profiling fixture names, builds, and layout.</td>
+          <td><code>b6cb626b</code>, <code>5fcaf418</code>, <code>b85aef37</code>, <code>177e07b9</code>, <code>b4b28b36</code></td>
+      </tr>
+      <tr>
+          <td>Isolated code generation</td>
+          <td>Run only BPF_COMPILE directives during BPF generation to prevent parallel duplicate runs of mockery and other generators.</td>
+          <td><code>006cb22d</code></td>
+      </tr>
+      <tr>
+          <td>Pinned generator versions</td>
+          <td>Pin tools such as shfmt and mockery, use controlled OpenAPI tooling and empty configuration, and prevent user configuration from affecting generation.</td>
+          <td><code>bf8c9bfa</code>, <code>5bfbe03f</code>, <code>006cb22d</code></td>
+      </tr>
+      <tr>
+          <td>Dependency validation</td>
+          <td>Synchronize direct module dependencies and include vendor validation in checks to prevent drift between go.mod, go.sum, and vendor.</td>
+          <td><code>8e0750dd</code>, <code>bb6e1a71</code></td>
+      </tr>
+      <tr>
+          <td>Generated file cleanup</td>
+          <td>Keep tracked OpenAPI code and bundled specifications during <code>make clean</code> so embedded inputs remain intact.</td>
+          <td><code>0bc4f093</code></td>
+      </tr>
+      <tr>
+          <td>Didi build constraints</td>
+          <td>Adjust build tags to retain common lifecycle support while excluding default BPF implementations and their tests from Didi builds.</td>
+          <td><code>b6289b34</code>, <code>ae2b6102</code></td>
+      </tr>
+      <tr>
+          <td>Lint resource limits</td>
+          <td>Bound analysis and Go build concurrency and Go memory use, serializing concurrent lint runners to reduce peaks on small VMs.</td>
+          <td><code>0618c259</code>, <code>0406b8f2</code></td>
+      </tr>
+      <tr>
+          <td>Commit message CI</td>
+          <td>Validate PR commit messages against repository type and format requirements.</td>
+          <td><code>57853f4d</code></td>
+      </tr>
+      <tr>
+          <td>Docker build defaults</td>
+          <td>Keep static builds as the default when BUILD_MODE is omitted, add Dockerfile contract checks, and fix empty library path suffixes.</td>
+          <td><code>f4c9edf7</code></td>
+      </tr>
+      <tr>
+          <td>RPM sources and installation</td>
+          <td>Use standard refs/tags archive URLs and correct installation symlink targets under <code>/usr/local/bin</code>.</td>
+          <td><code>18a8128c</code>, <code>47614864</code></td>
+      </tr>
+      <tr>
+          <td>Code check adjustments</td>
+          <td>Fix formatting, import groups, and test API calls after refactoring so generation, compilation, and lint agree.</td>
+          <td><code>3e385315</code>, <code>1ed96330</code>, <code>cc82893f</code>, <code>ea3a8570</code>, <code>9f296579</code></td>
+      </tr>
+      <tr>
+          <td>Test socket paths</td>
+          <td>Shorten completion test parent names so t.TempDir and subtest names do not exceed Unix socket path limits.</td>
+          <td><code>07e184e7</code></td>
+      </tr>
+      <tr>
+          <td>BPF header compatibility</td>
+          <td>Include base definitions explicitly in shared block I/O headers instead of depending on indirect NULL definitions from varying libbpf versions.</td>
+          <td><code>5031a718</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="distribution-matrix-and-qemu-environments">Distribution matrix and QEMU environments</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Distribution QEMU matrix</td>
+          <td>Use verified distribution packages and a shared GitHub/local VM lifecycle across DEB, RPM, and multiple cgroup modes.</td>
+          <td><code>1693065a</code></td>
+      </tr>
+      <tr>
+          <td>Enabled Apiserver matrix</td>
+          <td>Discover exactly one Kubernetes Node in each VM and set APISERVER_TEST_NODE so all 19 language/mode scenarios execute, failing explicitly on discovery errors.</td>
+          <td><code>125645fd</code></td>
+      </tr>
+      <tr>
+          <td>Additional distributions</td>
+          <td>Add Anolis and OpenCloudOS to the test matrix.</td>
+          <td><code>5609ee7a</code></td>
+      </tr>
+      <tr>
+          <td>Matrix selection</td>
+          <td>Allow manual subsets or full runs, use five representative PR environments, and retain the full thirteen-distribution matrix for main.</td>
+          <td><code>450121e7</code>, <code>6602078d</code></td>
+      </tr>
+      <tr>
+          <td>Matrix selection tests</td>
+          <td>Exercise the actual matrix script for PRs, main, manual subsets, full runs, and invalid arguments.</td>
+          <td><code>6602078d</code></td>
+      </tr>
+      <tr>
+          <td>Local QEMU runner</td>
+          <td>Add a local matrix entry point with shared VM preparation, execution, and cleanup contracts.</td>
+          <td><code>bd1c1427</code></td>
+      </tr>
+      <tr>
+          <td>Interactive QEMU debugging</td>
+          <td>Support retaining VMs, longer interactive sessions, and debugging through forked repositories.</td>
+          <td><code>f8f59935</code>, <code>0cf994b9</code>, <code>d495ddb2</code>, <code>3dcb890e</code></td>
+      </tr>
+      <tr>
+          <td>VM disk expansion</td>
+          <td>Expand test disks to 40G, handling images without automatic growth and btrfs root filesystem detection.</td>
+          <td><code>5e8d1a30</code>, <code>169054ce</code>, <code>c0e2cffe</code></td>
+      </tr>
+      <tr>
+          <td>VM I/O scratch disk</td>
+          <td>Add a separate 1GiB scratch disk for private filesystems and block I/O scenarios.</td>
+          <td><code>474dc5e7</code></td>
+      </tr>
+      <tr>
+          <td>Reliable VM package installation</td>
+          <td>Wait for apt locks and pause automatic updates, choose repositories by distribution, and fall back to all openEuler repositories when packages are missing.</td>
+          <td><code>f7b95270</code>, <code>230bec5a</code>, <code>e4739a14</code>, <code>d0ea33cb</code></td>
+      </tr>
+      <tr>
+          <td>OpenEuler fio dependencies</td>
+          <td>Enable repositories containing fio for each version, including openEuler 24.03.</td>
+          <td><code>42adf161</code>, <code>58b13f5d</code></td>
+      </tr>
+      <tr>
+          <td>VM tool dependencies</td>
+          <td>Install verified profiler tools, adjust kernel build dependencies for tests, and remove packages no longer needed later.</td>
+          <td><code>ad784a03</code>, <code>e6ee9994</code>, <code>0ca3bde3</code></td>
+      </tr>
+      <tr>
+          <td>QEMU toolchain</td>
+          <td>Pin Go and GCC versions, prefetch profiling matrix toolchain images, and obtain GCC test images from public ECR.</td>
+          <td><code>f0412a95</code>, <code>c28270b0</code>, <code>eab395ed</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="ci-caching-and-job-scheduling">CI caching and job scheduling</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>VM caches</td>
+          <td>Cache Go builds and selected distribution packages, prepare compatible storage images, and reuse toolchain prefetching.</td>
+          <td><code>fbaa6c22</code>, <code>c5f690ac</code>, <code>e8887cad</code>, <code>d238adbd</code></td>
+      </tr>
+      <tr>
+          <td>Generated artifact reuse</td>
+          <td>Generate portable sources once per workflow and unify QEMU packaging and synchronization of generated artifacts.</td>
+          <td><code>5a359cc2</code>, <code>faa3740e</code></td>
+      </tr>
+      <tr>
+          <td>Kubernetes image recovery</td>
+          <td>Restore missing test images so cluster initialization is not blocked by absent images.</td>
+          <td><code>f2bb2bf6</code></td>
+      </tr>
+      <tr>
+          <td>Docker Hub quotas</td>
+          <td>Skip QEMU tests after confirmed image pull quota exhaustion instead of treating external quotas as product regressions.</td>
+          <td><code>7c79b109</code></td>
+      </tr>
+      <tr>
+          <td>CI scheduling efficiency</td>
+          <td>Defer expensive checks for draft PRs until ready, skip heavy tests for documentation-only changes, cancel stale runs, and serialize checks by author.</td>
+          <td><code>42312230</code>, <code>a497a8af</code>, <code>3cd5da2d</code></td>
+      </tr>
+      <tr>
+          <td>Obsolete QEMU run cleanup</td>
+          <td>Cancel superseded push and PR runs for the same ref independently of author, excluding manual debugging jobs.</td>
+          <td><code>2954b568</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="test-infrastructure-and-execution-efficiency">Test infrastructure and execution efficiency</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Shared test runners</td>
+          <td>Share suite execution, prerequisites, configuration, exit handling, and resource cleanup helpers across integration and E2E.</td>
+          <td><code>b24c7636</code>, <code>5b50fc9c</code>, <code>24adefa9</code>, <code>c0baec69</code>, <code>e2c5d5ed</code>, <code>55ba39e6</code>, <code>8377c9de</code>, <code>75fed3c7</code>, <code>961a3a87</code>, <code>f7023c63</code></td>
+      </tr>
+      <tr>
+          <td>Test execution isolation</td>
+          <td>Standardize workspaces, port allocation, and resource ownership, keeping scenarios exclusive until their concurrency safety has been reviewed.</td>
+          <td><code>6271167b</code>, <code>9828b892</code></td>
+      </tr>
+      <tr>
+          <td>Baseline daemon ownership</td>
+          <td>Declare whether each case starts bamai itself, avoiding unrelated errors when a default daemon is immediately replaced while retaining strict checks for case-owned daemons.</td>
+          <td><code>0151eabc</code></td>
+      </tr>
+      <tr>
+          <td>Bounded test concurrency</td>
+          <td>Run isolated integration cases in a worker pool while serializing shared-network cases; stop scheduling on failure and drain active cleanup.</td>
+          <td><code>92ee32a3</code>, <code>179eb5e6</code></td>
+      </tr>
+      <tr>
+          <td>Faster storage tests</td>
+          <td>Reuse default Elasticsearch across cases, run compatible backends with three workers, and report image pull, startup, readiness, verification, and cleanup durations.</td>
+          <td><code>4d5afdd0</code>, <code>30b5f84f</code>, <code>6e9aa5e0</code></td>
+      </tr>
+      <tr>
+          <td>Standalone profiler concurrency</td>
+          <td>Overlap isolated standalone collector cases while keeping host-wide and physical usage scenarios isolated.</td>
+          <td><code>a237b5b1</code>, <code>3ed118c8</code></td>
+      </tr>
+      <tr>
+          <td>Structured test reports</td>
+          <td>Emit failure JSON and summarize status, logs, and cleanup, waiting for all workers before printing final reports.</td>
+          <td><code>02c4a4d4</code>, <code>1834f33f</code>, <code>1b5ef643</code>, <code>2c4bc30c</code>, <code>d71d61f0</code></td>
+      </tr>
+      <tr>
+          <td>Separated test runner scripts</td>
+          <td>Split runners by responsibility, clarify independent scheduling groups and bamai startup modes, and simplify result and diagnostic flows.</td>
+          <td><code>fe2cb793</code>, <code>72e228bd</code>, <code>8c841c4c</code>, <code>53377ddf</code></td>
+      </tr>
+      <tr>
+          <td>Unified test fixtures</td>
+          <td>Place tool fixtures under testdata, compose configurations through stdout, and separate Shell assertions from lifecycle operations.</td>
+          <td><code>03de7e1e</code>, <code>63adc635</code>, <code>62efee01</code></td>
+      </tr>
+      <tr>
+          <td>Test caches and dependencies</td>
+          <td>Reuse Go build caches for cgroup fixtures, cache and retry prom2json installation, and prefer distribution TOML packages on EL8.</td>
+          <td><code>e99f20f1</code>, <code>0ddffcd6</code>, <code>260eef94</code></td>
+      </tr>
+      <tr>
+          <td>Test workload durations</td>
+          <td>Shorten profiling matrix and lifecycle waits, bound workloads, keep CPU workloads busy, and retain recovery diagnostics.</td>
+          <td><code>d0324f61</code>, <code>79f38d1d</code>, <code>f0ad747d</code>, <code>b1258942</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="development-environments-and-reproducible-workloads">Development environments and reproducible workloads</h4>
+<table>
+  <thead>
+      <tr>
+          <th>Change</th>
+          <th>Description</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Development Compose profiling</td>
+          <td>Enable profiling, the Pyroscope data source, and unified host/container dashboards.</td>
+          <td><code>73160861</code>, <code>02aed495</code>, <code>c89d4896</code></td>
+      </tr>
+      <tr>
+          <td>Development CPU automatic tracing</td>
+          <td>Use profiler by default for CPUIdle and CPUSys in Compose and enable Dload debug collection and snapshot publication.</td>
+          <td><code>ad94e8d7</code>, <code>41e5dda6</code></td>
+      </tr>
+      <tr>
+          <td>Database sampling workloads</td>
+          <td>Add reproducible Redis, PostgreSQL, and Elasticsearch workloads across host/container scopes, On-CPU, Off-CPU, and memory modes.</td>
+          <td><code>2156c9fb</code>, <code>ded02708</code>, <code>cd65d4fe</code>, <code>a99446a9</code>, <code>dc700485</code>, <code>86e1844f</code></td>
+      </tr>
+      <tr>
+          <td>Workload controls and reports</td>
+          <td>Add scope and mode switches, share workload helpers and jq report aggregation, and demonstrate label filters.</td>
+          <td><code>389d17e3</code>, <code>bbeda4e9</code>, <code>252cd5ca</code>, <code>b4fab5a8</code></td>
+      </tr>
+      <tr>
+          <td>PostgreSQL load-only mode</td>
+          <td>Run benchmarks without creating profiling Jobs, output container identities and windows, and clean Kubernetes resources on cancellation.</td>
+          <td><code>a72ddcde</code></td>
+      </tr>
+      <tr>
+          <td>Development workload readiness</td>
+          <td>Report container states and Pod diagnostics on startup failures, and check Rally readiness using actual search counts.</td>
+          <td><code>15916117</code>, <code>f0de12a1</code>, <code>93397452</code>, <code>bc9a94e9</code></td>
+      </tr>
+      <tr>
+          <td>Development IRQ workloads</td>
+          <td>Pin pgbench to an available CPU and verify NET_RX, reusing PostgreSQL scenarios and cancellation propagation.</td>
+          <td><code>023f2211</code></td>
+      </tr>
+      <tr>
+          <td>Consistent development environments</td>
+          <td>Unify the default region, use an Ubuntu PostgreSQL runtime that preserves call frames, provide jq and Bash in interactive images, and record helper executable bits.</td>
+          <td><code>5a3c718a</code>, <code>7bf30a03</code>, <code>f02c5c9b</code>, <code>13583678</code>, <code>3eac7c54</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="7-documentation-additions-and-organization">7. Documentation Additions and Organization</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Documentation topic</th>
+          <th>Additions</th>
+          <th>Related commits</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>API references</td>
+          <td>Document contracts, authentication, requests, and responses for Node containers, Operations, CloudEvents SSE, configuration updates, and Profiling APIs.</td>
+          <td><code>bba37e67</code>, <code>0350a975</code>, <code>4b94e347</code></td>
+      </tr>
+      <tr>
+          <td>MCP references</td>
+          <td>Document seven tool categories, data sources, filters, pagination, budgets, structured errors, partial results, and currently unsupported capabilities.</td>
+          <td><code>349e6852</code>, <code>6b5d14a4</code></td>
+      </tr>
+      <tr>
+          <td>MCP examples</td>
+          <td>Consolidate development examples, raw requests and responses, metric comparisons, and CPUIdle automatic tracing reproduction steps.</td>
+          <td><code>aa7baaac</code>, <code>9f1e8b9b</code>, <code>5ecbfc6c</code></td>
+      </tr>
+      <tr>
+          <td>SchedBlame guides</td>
+          <td>Document standalone commands, CSV analysis, interactive charts, ratio semantics, and contention metrics.</td>
+          <td><code>159f0c27</code>, <code>6cf654bb</code>, <code>1b6e852f</code></td>
+      </tr>
+      <tr>
+          <td>IRQ guides</td>
+          <td>Document standalone collection, APIs, remote storage, terminal output, sample labels, Grafana, and compatibility requirements.</td>
+          <td><code>5fe0b96c</code>, <code>850f9596</code>, <code>cd752673</code></td>
+      </tr>
+      <tr>
+          <td>Memory snapshot documentation</td>
+          <td>Explain Go, HotSpot G1, and CPython observations, sampling limits, completeness, budgets, and trigger configuration.</td>
+          <td><code>b2fb575c</code>, <code>f1015ab8</code>, <code>f4425699</code>, <code>2e8cee81</code></td>
+      </tr>
+      <tr>
+          <td>I/O references</td>
+          <td>Document latency, size distributions, throttling, IOCOST, device health evidence, public labels, units, and migration requirements.</td>
+          <td><code>105089f5</code></td>
+      </tr>
+      <tr>
+          <td>Network correlation guides</td>
+          <td>Align TCP retransmission and local drop correlation semantics, software/hardware metadata, sample loss, and shutdown behavior, adding an English version.</td>
+          <td><code>7a11d5d9</code>, <code>760c9172</code></td>
+      </tr>
+      <tr>
+          <td>Observation boundaries</td>
+          <td>Document host and container coverage and distinguish occurrence, observation, and upload times.</td>
+          <td><code>89bf042f</code>, <code>806545d9</code></td>
+      </tr>
+      <tr>
+          <td>Documentation development constraints</td>
+          <td>Require extensions to existing unit test files only and organize project introductions, configuration descriptions, and test instructions around reader tasks.</td>
+          <td><code>a705f547</code>, <code>9dc15429</code>, <code>4e4fd9e7</code></td>
+      </tr>
+      <tr>
+          <td>Metric semantics catalog</td>
+          <td>Standardize HELP meanings, units, scope, and sampling intervals, adding Chinese and English catalogs with kernel source references.</td>
+          <td><code>1e46167f</code></td>
+      </tr>
+      <tr>
+          <td>CPU validation documentation</td>
+          <td>Describe CPU E2E prerequisites, reference workloads, entry points, and result interpretation.</td>
+          <td><code>6e171bc5</code></td>
+      </tr>
+      <tr>
+          <td>Test and VM guides</td>
+          <td>Publish the tested distribution matrix, interactive debugging, integration test interfaces, and tool installation entry points.</td>
+          <td><code>d6fab297</code>, <code>d495ddb2</code>, <code>2b2f4284</code>, <code>e5718ac3</code></td>
+      </tr>
+      <tr>
+          <td>Compose guides</td>
+          <td>Update development stack quickstarts, data sources, profiling defaults, screenshots, and deployment examples.</td>
+          <td><code>1f756fa8</code>, <code>441a3d7a</code>, <code>ad94e8d7</code></td>
+      </tr>
+      <tr>
+          <td>Performance impact reports</td>
+          <td>Add a performance assessment and later update the I/O report with paired throughput, IOPS, and P99 measurements across 400 fio workloads.</td>
+          <td><code>88f76006</code>, <code>9e819fa6</code></td>
+      </tr>
+      <tr>
+          <td>English performance report</td>
+          <td>Provide English findings, reproduction instructions, raw artifacts, and complete chart links for the same 400 workloads.</td>
+          <td><code>fa4ac95f</code></td>
+      </tr>
+      <tr>
+          <td>Documentation organization and translation</td>
+          <td>Reorganize guides, synchronize Chinese and English content, update dashboard names, CPU automatic tracing results, and maintainer information, and remove obsolete report aliases.</td>
+          <td><code>61bd80d7</code>, <code>b8c32e3e</code>, <code>adf0c248</code>, <code>576873ef</code>, <code>8626aadd</code></td>
+      </tr>
+      <tr>
+          <td>Documentation asset fixes</td>
+          <td>Update vendor image references and fix automatic tracing image filenames and contributor labels.</td>
+          <td><code>9b898691</code>, <code>852d724d</code>, <code>e5a0ac6d</code></td>
+      </tr>
+  </tbody>
+</table>
+
+                        </div>
+
+                        
+                        <div id="comments">
+                            
+                            <script src="https://giscus.app/client.js"
+        data-repo="hao022/huatuo-website-comments"
+        data-repo-id="R_kgDOPfpsuA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOPfpsuM4CuSXS"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+                        </div>
+                        
+
+                    </div>
+
+                    <div class="col-md-3">
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="panel sidebar-menu sidebar-tags">
+
+    <div class="panel-heading">
+        <h3 class="panel-title">Tags</h3>
+    </div>
+
+    <div class="panel-body">
+        <ul class="tag-cloud">
+            
+            
+            <li >
+                <a href="/tags/ai"><i class="fas fa-tags"></i> AI</a>
+            </li>
+            
+            <li >
+                <a href="/tags/ascend"><i class="fas fa-tags"></i> Ascend</a>
+            </li>
+            
+            <li >
+                <a href="/tags/blkio"><i class="fas fa-tags"></i> BLKIO</a>
+            </li>
+            
+            <li >
+                <a href="/tags/bpf"><i class="fas fa-tags"></i> BPF</a>
+            </li>
+            
+            <li >
+                <a href="/tags/bpf-foundation"><i class="fas fa-tags"></i> BPF Foundation</a>
+            </li>
+            
+            <li >
+                <a href="/tags/ccf"><i class="fas fa-tags"></i> CCF</a>
+            </li>
+            
+            <li >
+                <a href="/tags/collaboration"><i class="fas fa-tags"></i> Collaboration</a>
+            </li>
+            
+            <li >
+                <a href="/tags/community"><i class="fas fa-tags"></i> Community</a>
+            </li>
+            
+            <li >
+                <a href="/tags/containers"><i class="fas fa-tags"></i> CONTAINERS</a>
+            </li>
+            
+            <li >
+                <a href="/tags/cpuidle"><i class="fas fa-tags"></i> CPUIDLE</a>
+            </li>
+            
+            <li >
+                <a href="/tags/faults"><i class="fas fa-tags"></i> Faults</a>
+            </li>
+            
+            <li >
+                <a href="/tags/flame-graphs"><i class="fas fa-tags"></i> Flame Graphs</a>
+            </li>
+            
+            <li >
+                <a href="/tags/go"><i class="fas fa-tags"></i> Go</a>
+            </li>
+            
+            <li >
+                <a href="/tags/gpu"><i class="fas fa-tags"></i> GPU</a>
+            </li>
+            
+            <li >
+                <a href="/tags/hao022"><i class="fas fa-tags"></i> HAO022</a>
+            </li>
+            
+            <li >
+                <a href="/tags/infrastructure"><i class="fas fa-tags"></i> Infrastructure</a>
+            </li>
+            
+            <li >
+                <a href="/tags/irq"><i class="fas fa-tags"></i> IRQ</a>
+            </li>
+            
+            <li >
+                <a href="/tags/k8s"><i class="fas fa-tags"></i> K8S</a>
+            </li>
+            
+            <li >
+                <a href="/tags/linux-kernel"><i class="fas fa-tags"></i> Linux Kernel</a>
+            </li>
+            
+            <li >
+                <a href="/tags/loadavg"><i class="fas fa-tags"></i> LOADAVG</a>
+            </li>
+            
+            <li >
+                <a href="/tags/mcp"><i class="fas fa-tags"></i> MCP</a>
+            </li>
+            
+            <li >
+                <a href="/tags/memory"><i class="fas fa-tags"></i> Memory</a>
+            </li>
+            
+            <li >
+                <a href="/tags/metax"><i class="fas fa-tags"></i> MetaX</a>
+            </li>
+            
+            <li >
+                <a href="/tags/moore-threads"><i class="fas fa-tags"></i> Moore Threads</a>
+            </li>
+            
+            <li >
+                <a href="/tags/network"><i class="fas fa-tags"></i> Network</a>
+            </li>
+            
+            <li >
+                <a href="/tags/network-optimization"><i class="fas fa-tags"></i> Network Optimization</a>
+            </li>
+            
+            <li >
+                <a href="/tags/networking"><i class="fas fa-tags"></i> Networking</a>
+            </li>
+            
+            <li >
+                <a href="/tags/news"><i class="fas fa-tags"></i> News</a>
+            </li>
+            
+            <li >
+                <a href="/tags/nightingale"><i class="fas fa-tags"></i> Nightingale</a>
+            </li>
+            
+            <li >
+                <a href="/tags/npu"><i class="fas fa-tags"></i> NPU</a>
+            </li>
+            
+            <li >
+                <a href="/tags/observability"><i class="fas fa-tags"></i> Observability</a>
+            </li>
+            
+            <li >
+                <a href="/tags/open-source"><i class="fas fa-tags"></i> Open Source</a>
+            </li>
+            
+            <li >
+                <a href="/tags/performance"><i class="fas fa-tags"></i> Performance</a>
+            </li>
+            
+            <li >
+                <a href="/tags/profiling"><i class="fas fa-tags"></i> Profiling</a>
+            </li>
+            
+            <li >
+                <a href="/tags/rca"><i class="fas fa-tags"></i> RCA</a>
+            </li>
+            
+            <li >
+                <a href="/tags/rdma"><i class="fas fa-tags"></i> RDMA</a>
+            </li>
+            
+            <li >
+                <a href="/tags/recognition"><i class="fas fa-tags"></i> Recognition</a>
+            </li>
+            
+            <li >
+                <a href="/tags/release"><i class="fas fa-tags"></i> Release</a>
+            </li>
+            
+            <li >
+                <a href="/tags/sandbox"><i class="fas fa-tags"></i> Sandbox</a>
+            </li>
+            
+            <li >
+                <a href="/tags/tcp"><i class="fas fa-tags"></i> TCP</a>
+            </li>
+            
+        </ul>
+    </div>
+
+</div>
+
+
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer id="footer">
+    <div class="container">
+        
+        
+        
+        
+        <div class="row">
+            
+            <div class="col-md-4 col-sm-4 footer-col">
+                <h4>Official Certifications</h4>
+                <div class="footer-certifications">
+                    
+                    <a href="https://landscape.cncf.io/?item=observability-and-analysis--observability--huatuo" target="_blank" rel="noopener noreferrer" class="footer-certification-card" title="CNCF Landscape">
+                        <img src="/img/certifications/cncf.png" alt="CNCF Landscape" />
+                    </a>
+                    
+                    <a href="https://ebpf.foundation/" target="_blank" rel="noopener noreferrer" class="footer-certification-card" title="eBPF Foundation">
+                        <img src="/img/certifications/ebpf-foundation.png" alt="eBPF Foundation" />
+                    </a>
+                    
+                    <a href="https://prometheus.io/" target="_blank" rel="noopener noreferrer" class="footer-certification-card" title="prometheus">
+                        <img src="/img/certifications/prometheus-logo.png" alt="prometheus" />
+                    </a>
+                    
+                    <a href="https://www.ccf.org.cn/" target="_blank" rel="noopener noreferrer" class="footer-certification-card" title="ccf">
+                        <img src="/img/certifications/ccf.png" alt="ccf" />
+                    </a>
+                    
+                </div>
+            </div>
+            
+            
+            <div class="col-md-4 col-sm-4 footer-col">
+                <h4>About us</h4>
+                Linux kernel developers, and observability developers.
+            </div>
+            
+            
+        </div>
+
+    </div>
+    
+</footer>
+
+
+
+
+
+
+
+<div id="copyright">
+    <div class="container">
+        <div class="col-md-12">
+            
+            <p class="pull-left">(C) 2025-2026, HUATUO Open Source Community.</p>
+            
+        </div>
+    </div>
+</div>
+
+
+
+
+
+    </div>
+
+    
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVWV1CTT56"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-TVWV1CTT56');
+        }
+      </script>
+<script src="//code.jquery.com/jquery-3.1.1.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0/jquery.counterup.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery-parallax/1.1.3/jquery-parallax.js"></script>
+
+<script src="/js/front.js?1798083420"></script>
+
+
+<script src="/js/owl.carousel.min.js"></script>
+
+
+
+  </body>
+</html>

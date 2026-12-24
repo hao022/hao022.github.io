@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Release on Linux Kernel, Cloud-native and AI Infra Observability.</title>
+    <link>https://huatuo.tech/tags/release/</link>
+    <description>Recent content in Release on Linux Kernel, Cloud-native and AI Infra Observability.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 24 Dec 2026 03:36:49 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/tags/release/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>HUATUO v2.4.0 Release</title>
+      <link>https://huatuo.tech/events/2026-12-24-release-v240/</link>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/events/2026-12-24-release-v240/</guid>
+      <description>New features, bug fixes, architectural refactoring, and engineering improvements in HUATUO v2.4.0.</description>
+    </item>
+    <item>
+      <title>V2.3.0 Released</title>
+      <link>https://huatuo.tech/events/2026-08-14-release-v230/</link>
+      <pubDate>Thu, 13 Aug 2026 17:56:19 +0800</pubDate>
+      <guid>https://huatuo.tech/events/2026-08-14-release-v230/</guid>
+      <description>&lt;h3 id=&#34;overview&#34;&gt;Overview&lt;/h3&gt;&#xA;&lt;p&gt;HUATUO v2.3.0 expands node-level kernel observability into a diagnostic workflow that covers anomaly detection, real-time forensics, performance profiling, and centralized queries.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://huatuo.tech/img/events/2026-08-14-release-v230-overview-en.png&#34; alt=&#34;HUATUO v2.3.0 capability overview&#34; loading=&#34;lazy&#34; /&gt;&#xA;&lt;/p&gt;&#xA;&lt;p&gt;The sections below describe the main changes. For configuration and usage details, see the &lt;a href=&#34;https://docs.huatuo.tech/en/&#34;&gt;HUATUO documentation&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/key-feature/continuous-profiling/&#34;&gt;Continuous profiling&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/key-feature/instant-observability/&#34;&gt;Anomaly diagnostics&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/best-practice/events-watch/&#34;&gt;Kernel event subscriptions&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/best-practice/dropwatch/&#34;&gt;Network packet drops&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/best-practice/tcpshark/&#34;&gt;TCP retransmission tracing&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/key-feature/hardware-events/&#34;&gt;Hardware failures&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/best-practice/storage/&#34;&gt;Storage service&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.huatuo.tech/en/latest/deployment/kubernetes/&#34;&gt;Cluster deployment&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;1-performance-profiling&#34;&gt;1. Performance Profiling&lt;/h3&gt;&#xA;&lt;h4 id=&#34;11-unified-profiler&#34;&gt;1.1 Unified Profiler&lt;/h4&gt;&#xA;&lt;p&gt;The new standalone profiler tool provides a single command-line interface for profiling native applications, Java, and Python:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>V2.2.0 Released</title>
+      <link>https://huatuo.tech/events/2026-03-30-release-v220/</link>
+      <pubDate>Mon, 30 Mar 2026 08:25:49 -0400</pubDate>
+      <guid>https://huatuo.tech/events/2026-03-30-release-v220/</guid>
+      <description>&lt;p&gt;Following a period of development and testing, the v2.2.0 release is now available. This provides a more stable and robust foundation for large-scale production environments.&lt;/p&gt;&#xA;&lt;h3 id=&#34;key-features&#34;&gt;Key Features&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Hardware&lt;/strong&gt;: Hardware fault detection has been added for AI and general-purpose computing scenarios. This includes support for RDMA PFC congestion detection.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Multi-Cloud&lt;/strong&gt;: Native adapters have been implemented for major cloud platforms, including Alibaba Cloud, Google Cloud, and AWS.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;MetaX&lt;/strong&gt;: GPU hardware fault detection capabilities were contributed to the community by MetaX,&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Kubernetes&lt;/strong&gt;: Support for additional cgroup driver types has been added, along with an automated detection mechanism.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;IOtracing&lt;/strong&gt;: The &lt;code&gt;iotracing&lt;/code&gt; tool has been open-sourced. It supports rapid execution and automated tracing from the command line, addressing intermittent I/O performance issues.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Configuration&lt;/strong&gt;: All configuration options have been standardized. This significantly reduces the complexity.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Testing&lt;/strong&gt;: The test suite has been expanded to unit, integration, and end-to-end tests.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;documentation&#34;&gt;Documentation&lt;/h3&gt;&#xA;&lt;p&gt;The documentation structure for version 2.2.0 has been revised and expanded. These improvements are intended to accelerate the onboarding process and enable users to more fully leverage HUATUO.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
