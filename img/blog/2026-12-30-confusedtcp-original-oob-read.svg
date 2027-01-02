@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 232" role="img" aria-labelledby="t"
+     font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <title id="t">The IPv6 code reads past the end of the IPv4 route</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff8087"/></marker></defs>
+  <rect width="480" height="232" rx="8" fill="#0f1112"/>
+  <text x="16" y="24" text-anchor="start" font-size="14" fill="#e8eaec" font-weight="600">What the server stored</text>
+  <text x="464" y="24" text-anchor="end" font-size="12" fill="#a9b0b6">next object in memory</text>
+  <rect x="16" y="34" width="352" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5" />
+  <text x="192" y="54" text-anchor="middle" font-size="13.5" fill="#e8eaec">struct rtable (IPv4 route)</text>
+  <text x="192" y="73" text-anchor="middle" font-size="12" fill="#a9b0b6">176 bytes</text>
+  <rect x="400" y="34" width="64" height="50" fill="#15181a" stroke="#33383c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="432" y="34" width="16" height="50" fill="#3a1719" stroke="#ff8087" stroke-width="1.5" />
+  <text x="16" y="156" text-anchor="start" font-size="14" fill="#e8eaec" font-weight="600">What the IPv6 code thinks it is</text>
+  <rect x="16" y="166" width="448" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5" />
+  <text x="216" y="186" text-anchor="middle" font-size="13.5" fill="#e8eaec">struct rt6_info (IPv6 route)</text>
+  <text x="216" y="205" text-anchor="middle" font-size="12" fill="#a9b0b6">224 bytes</text>
+  <rect x="432" y="166" width="16" height="50" fill="#3a1719" stroke="#ff8087" stroke-width="1.5" />
+  <path d="M 440 164 L 440 88" stroke="#ff8087" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="430" y="106" text-anchor="end" font-size="12" fill="#ff8087">reads a pointer here, 32 bytes past the end</text>
+</svg>

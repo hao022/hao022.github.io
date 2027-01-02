@@ -1,0 +1,230 @@
+.blog-index {
+    --blog-ink: #252b33;
+    --blog-copy: #606a75;
+    --blog-muted: #6b7682;
+    --blog-line: #e5eaee;
+    --blog-wash: #f5f8f9;
+    --blog-link: #267d8e;
+    --blog-tag-bg: #edf5f6;
+    --blog-tag-text: #397784;
+    --blog-tag-hover: #e1eef1;
+    --blog-meta: #78838d;
+    --blog-read-bracket: var(--blog-muted);
+}
+
+html[data-theme="dark"] .blog-index {
+    --blog-ink: #c9c3d8;
+    --blog-copy: var(--body-text);
+    --blog-muted: var(--muted-text);
+    --blog-line: var(--border-color);
+    --blog-wash: var(--surface-muted);
+    --blog-link: var(--accent-text);
+    --blog-tag-bg: var(--surface-bg);
+    --blog-tag-text: var(--accent-text);
+    --blog-tag-hover: var(--accent-soft);
+    --blog-meta: var(--muted-text);
+    --blog-read-bracket: #827b96;
+}
+
+html[data-theme="dark"] .blog-index .technical-entry-title a {
+    color: var(--blog-ink);
+}
+
+html[data-theme="dark"] .blog-index .technical-entry .technical-entry-title a:is(:hover, :focus) {
+    color: var(--link-focus);
+}
+
+.blog-index #content {
+    padding-bottom: 58px;
+}
+
+.blog-index #content a:focus-visible,
+.blog-index summary:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: 4px;
+}
+
+.blog-index .technical-entry {
+    min-width: 0;
+    padding: 27px 0 29px;
+    border-bottom: 1px solid var(--blog-line);
+    font-family: var(--reading-font);
+    letter-spacing: normal;
+}
+
+.technical-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    padding: 0;
+    margin: 0 0 12px;
+    list-style: none;
+    font-size: var(--font-size-meta);
+    line-height: 1.5;
+}
+
+.technical-topics .technical-topic {
+    max-width: 100%;
+}
+
+.technical-topics .technical-topic a {
+    display: inline-flex;
+    align-items: baseline;
+    max-width: 100%;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: var(--blog-tag-bg);
+    color: var(--blog-tag-text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.technical-topic i {
+    margin-right: 4px;
+}
+
+.blog-index .technical-topics .technical-topic a:is(:hover, :focus-visible) {
+    background: var(--blog-tag-hover);
+    color: var(--blog-link);
+}
+
+.technical-topics a:hover,
+.blog-index .technical-entry a:hover {
+    color: var(--blog-link);
+}
+
+.blog-index .technical-entry-title {
+    max-width: var(--reading-measure);
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+
+.technical-entry-title a {
+    color: var(--text-primary);
+}
+
+.blog-index .technical-entry .technical-entry-title a:hover {
+    color: var(--primary-accent);
+}
+
+.technical-entry-summary {
+    max-width: var(--reading-measure);
+    margin: 0;
+    color: var(--blog-copy);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+
+.technical-topics .technical-meta-item {
+    min-width: 0;
+    font-size: var(--font-size-meta);
+    font-weight: 400;
+    color: var(--blog-meta);
+    overflow-wrap: anywhere;
+}
+
+.technical-meta-item i {
+    margin-right: 4px;
+    opacity: 0.75;
+}
+
+.technical-meta-item + .technical-meta-item::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--blog-meta);
+}
+
+.technical-topic + .technical-meta-item {
+    margin-left: 4px;
+}
+
+.technical-topics .technical-entry-authors a {
+    color: inherit;
+}
+
+.technical-meta-item time {
+    white-space: nowrap;
+}
+
+.blog-index .technical-entry .technical-entry-read {
+    display: inline;
+    margin-inline-start: 0.25em;
+    font-size: var(--font-size-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--blog-link);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: none;
+}
+
+.technical-entry-read-bracket {
+    color: var(--blog-read-bracket);
+    font-weight: 400;
+}
+
+.technical-entry-read-label {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.blog-index .technical-entry .technical-entry-read:is(:hover, :focus-visible) {
+    color: var(--link-focus);
+}
+
+.technical-entry-read:is(:hover, :focus-visible) .technical-entry-read-label {
+    text-decoration-line: underline;
+}
+
+.blog-index #blog-listing-medium .blog-pagination {
+    border: 0;
+    padding-top: 0;
+}
+
+.blog-index #blog-listing-medium .blog-pagination :is(.page-btn, .page-num) {
+    background: var(--page-bg);
+    color: var(--blog-copy);
+    border-color: var(--blog-line);
+}
+
+.blog-index #blog-listing-medium .blog-pagination .active {
+    background: var(--blog-link);
+    border-color: var(--blog-link);
+    color: var(--page-bg);
+}
+
+.blog-index #blog-listing-medium .blog-pagination .disabled {
+    color: var(--blog-muted);
+}
+
+.blog-index #blog-listing-medium .blog-pagination a:hover {
+    border-color: var(--blog-link);
+    color: var(--blog-link);
+}
+
+@media (max-width: 650px) {
+    .blog-index #content {
+        padding-bottom: 38px;
+    }
+
+    .blog-index .technical-entry {
+        padding: 24px 0 26px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .technical-topics .technical-topic a {
+        transition: none;
+    }
+}

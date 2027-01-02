@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 366" role="img" aria-labelledby="t"
+     font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <title id="t">A forged "fragmentation needed" packet</title>
+  <rect width="480" height="366" rx="8" fill="#0f1112"/>
+  <text x="16" y="26" font-size="14" font-weight="600" fill="#e8eaec">1. IP header</text>
+  <rect x="16" y="35" width="224" height="50" fill="#15181a" stroke="#33383c" stroke-width="1.5"/><text x="128" y="54" text-anchor="middle" font-size="12" fill="#a9b0b6">from</text><text x="128" y="74" text-anchor="middle" font-size="15.5" fill="#e8eaec">198.51.100.7</text>
+  <rect x="240" y="35" width="224" height="50" fill="#15181a" stroke="#33383c" stroke-width="1.5"/><text x="352" y="54" text-anchor="middle" font-size="12" fill="#a9b0b6">to (the server)</text><text x="352" y="74" text-anchor="middle" font-size="15.5" fill="#e8eaec">203.0.113.10</text>
+  <text x="16" y="115" font-size="14" font-weight="600" fill="#e8eaec">2. ICMP header</text>
+  <rect x="16" y="124" width="224" height="50" fill="#15181a" stroke="#33383c" stroke-width="1.5"/><text x="128" y="143" text-anchor="middle" font-size="12" fill="#a9b0b6">type 3, code 4</text><text x="128" y="163" text-anchor="middle" font-size="15.5" fill="#e8eaec">fragmentation needed</text>
+  <rect x="240" y="124" width="224" height="50" fill="#15181a" stroke="#33383c" stroke-width="1.5"/><text x="352" y="143" text-anchor="middle" font-size="12" fill="#a9b0b6">maximum size</text><text x="352" y="163" text-anchor="middle" font-size="15.5" fill="#e8eaec">1400</text>
+  <text x="16" y="204" font-size="14" font-weight="600" fill="#e8eaec">3. Quoted IP header</text>
+  <rect x="16" y="213" width="224" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5"/><text x="128" y="232" text-anchor="middle" font-size="12" fill="#a9b0b6">from</text><text x="128" y="252" text-anchor="middle" font-size="15.5" fill="#e8eaec">127.0.0.6</text>
+  <rect x="240" y="213" width="224" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5"/><text x="352" y="232" text-anchor="middle" font-size="12" fill="#a9b0b6">to</text><text x="352" y="252" text-anchor="middle" font-size="15.5" fill="#e8eaec">127.0.0.6</text>
+  <text x="16" y="293" font-size="14" font-weight="600" fill="#e8eaec">4. Quoted TCP header</text>
+  <rect x="16" y="302" width="149.333" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5"/><text x="90.6667" y="321" text-anchor="middle" font-size="12" fill="#a9b0b6">from port</text><text x="90.6667" y="341" text-anchor="middle" font-size="15.5" fill="#e8eaec">443</text>
+  <rect x="165.333" y="302" width="149.333" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5"/><text x="240" y="321" text-anchor="middle" font-size="12" fill="#a9b0b6">to port</text><text x="240" y="341" text-anchor="middle" font-size="15.5" fill="#e8eaec">41006</text>
+  <rect x="314.667" y="302" width="149.333" height="50" fill="#1b2340" stroke="#7d9bff" stroke-width="1.5"/><text x="389.333" y="321" text-anchor="middle" font-size="12" fill="#a9b0b6">sequence number</text><text x="389.333" y="341" text-anchor="middle" font-size="15.5" fill="#e8eaec">2891336453</text>
+</svg>

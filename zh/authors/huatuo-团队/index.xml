@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HUATUO 团队 on HUATUO 开源社区</title>
+    <link>https://huatuo.tech/zh/authors/huatuo-%E5%9B%A2%E9%98%9F/</link>
+    <description>Recent content in HUATUO 团队 on HUATUO 开源社区</description>
+    <generator>Hugo</generator>
+    <language>zh</language>
+    <lastBuildDate>Sat, 02 Jan 2027 03:28:02 +0000</lastBuildDate>
+    <atom:link href="https://huatuo.tech/zh/authors/huatuo-%E5%9B%A2%E9%98%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>人类弱爆了，AI 时代的暴力美学 ConfusedTCP 漏洞</title>
+      <link>https://huatuo.tech/zh/blog/2026-12-30-confusedtcp/</link>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-12-30-confusedtcp/</guid>
+      <description>解析 ConfusedTCP 的双栈类型混淆原理、影响范围与修复方案。</description>
+    </item>
+    <item>
+      <title>MCP 实例：排查 PostgreSQL CPU idle 掉底</title>
+      <link>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+      <guid>https://huatuo.tech/zh/blog/2026-12-17-huatuo-mcp-cpuidle/</guid>
+      <description>以 PostgreSQL CPU 突增为例，通过 Huatuo MCP 关联容器指标、自动追踪与 Grafana 火焰图。</description>
+    </item>
+  </channel>
+</rss>
